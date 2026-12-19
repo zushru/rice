@@ -4,10 +4,27 @@
 # Local opencode service credentials (not configuration)
 service.json
 
+# Secrets that must never end up in a public repo (defense in depth)
+auth.json
+credentials.json
+device-key.json
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
 # Generated / transient files
 last-run.log
 __pycache__/
 *.pyc
+.uuid
+*.bak
+*.bak.*
+icon-theme.cache
+bookmarks
+*.sqlite
+*.sqlite-*
+.DS_Store
 
 # micro editor runtime data
 backups/

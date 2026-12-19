@@ -14,22 +14,23 @@ Everything is stored as plain files under `home/`, mirroring `$HOME`.
 | `home/` | Files as they live in `$HOME` (1:1 mirror of the paths in `paths.txt`) |
 | `paths.txt` | Manifest of everything backed up / restored |
 | `sync.sh` | Copy `$HOME` → `home/`, refresh package lists, commit, push |
-| `restore.sh` | Copy `home/` → `$HOME`, print package install commands |
+| `restore.sh` | Copy `home/` → `$HOME` (backs up overwritten files), print package commands |
 | `.rsync-excludes` | Runtime files and secrets ignored in both directions |
 | `packages/` | `pacman -Qqe`, `pacman -Qqm` and Flatpak app lists |
 
 ## What's backed up
 
 - **Shell:** `.bashrc`, `.bash_profile`, `.bash_logout`, `.zshrc`, fish (`config.fish`, `rice.fish`, colours, variables)
-- **Terminal / CLI:** kitty (`kitty.conf`, current theme, generated theme), bat, btop, fastfetch (config, face art, theme), micro (settings + colourschemes), Neovim (`lua/matugen.lua`)
+- **Terminal / CLI:** kitty (`kitty.conf`, current theme, generated theme), Konsole color scheme/profile, bat, btop, fastfetch (config, face art, theme), micro (settings, colourschemes, bindings), Neovim (`lua/matugen.lua`)
 - **Editors:** Kate (config + external tools), micro, Neovim
 - **KDE Plasma:** `kdeglobals`, `kwinrc`, `kwinoutputconfig.json`, panels/applets (`plasma-org.kde.plasma.desktop-appletsrc`), shortcuts, powerdevil, ksplash, kscreenlocker, Dolphin/Kate/Ark/Gwenview configs, menus, user-dirs, mimeapps
 - **Theme engine:** Noctalia settings (`~/.local/state/noctalia/settings.toml`, `kwin-active-window.js`), Umbriel compositor (`config.toml`, `noctalia.toml`), Luciole, custom `noctalia-cursor` recolouring scripts + base cursor theme
-- **GTK / Qt:** GTK 3 & 4 (settings, colours, window decorations, assets), Qt 5/6 colour schemes, xsettingsd, fontconfig, Papirus folders
+- **GTK / Qt:** GTK 3 & 4 (settings, colours, window decorations, assets), Qt 5/6 colour schemes, Qt Project settings, xsettingsd, fontconfig, Papirus folders
 - **Plasma theming:** look-and-feel (`Catppuccin-Mocha-Blue`), Aurorae decorations (`CatppuccinMocha-Classic`), colour schemes, Papirus cursor theme (`catppuccin-mocha-lavender-cursors`)
 - **Fonts:** `~/.local/share/fonts` (JetBrainsMono Nerd Font, Inter, Source Code Pro, Ubuntu)
 - **Wallpapers:** `~/Pictures/Wallpapers`
 - **Avatar:** `.face`
+- **Other configs:** OpenCode UI (`cli.json` + themes), Codex (`config.toml` only), Claude Server Commander (`config.json`)
 
 ## Not backed up (on purpose)
 
@@ -39,8 +40,11 @@ Everything is stored as plain files under `home/`, mirroring `$HOME`.
 - Shell history (`.bash_history`, fish history) and `.wget-hsts`
 - KDE runtime state (`~/.local/state/*` except the Noctalia settings above), session data, DConf binary DB
 - `~/.icons/catppuccin-mocha-lavender-cursors` symlink (the theme itself lives in `.local/share/icons`, which is backed up)
+- Transient/generated files inside backed-up directories (`.uuid`, `*.bak*`, `icon-theme.cache`, micro `syntax/`/`backups/`/`buffers/`, GTK `bookmarks`, SQLite files) — filtered by `.rsync-excludes`
 
 Never put tokens, passwords or private keys in this repo — it is public.
+`.rsync-excludes` and `.gitignore` both refuse common credential filenames
+(`service.json`, `auth.json`, `credentials.json`, `*.pem`, `*.key`, …).
 
 ## Syncing (backup)
 
@@ -92,8 +96,11 @@ git clone https://github.com/zushru/rice.git ~/Projects/rice
 cd ~/Projects/rice
 ./restore.sh --dry-run    # preview
 ./restore.sh              # copy missing files; existing paths are skipped
-./restore.sh --force      # overwrite existing files
+./restore.sh --force      # overwrite existing files (old files backed up first)
 ```
+
+With `--force`, anything being overwritten is first copied to
+`~/.local/state/rice-backups/<timestamp>/`, so a bad restore can be undone.
 
 Then install the packages (`restore.sh` prints these as well):
 

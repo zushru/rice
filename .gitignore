@@ -3,3 +3,17 @@
 __pycache__/
 *.pyc
 .DS_Store
+
+# Safety net: secrets / generated junk rsync already excludes
+service.json
+auth.json
+credentials.json
+device-key.json
+*.pem
+*.key
+*.bak
+*.bak.*
+.uuid
+bookmarks
+*.sqlite
+*.sqlite-*

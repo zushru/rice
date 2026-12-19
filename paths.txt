@@ -62,6 +62,7 @@
 .config/trashrc
 .config/mimeapps.list
 .config/pavucontrol.ini
+.config/QtProject
 .config/QtProject.conf
 .config/user-dirs.dirs
 .config/user-dirs.locale
@@ -74,6 +75,7 @@
 .config/fastfetch
 .config/micro
 .config/nvim
+.local/share/konsole
 
 # ── Text editors ─────────────────────────────────────────────────────────────
 .config/kate
@@ -92,6 +94,10 @@
 .config/cachyos-hello.json
 .local/state/noctalia/settings.toml
 .local/state/noctalia/kwin-active-window.js
+
+# ── AI tooling (config only, no credentials/sessions) ────────────────────────
+.codex/config.toml
+.claude-server-commander/config.json
 
 # ── Wallpapers ───────────────────────────────────────────────────────────────
 Pictures/Wallpapers

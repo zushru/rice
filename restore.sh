@@ -6,17 +6,20 @@ REPO_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 HOME_DIR="${HOME:?HOME is not set}"
 FORCE=0
 DRY_RUN=0
+BACKUP_ROOT="${XDG_STATE_HOME:-$HOME_DIR/.local/state}/rice-backups"
+STAMP="$(date +%Y%m%d-%H%M%S)"
 
 usage() {
   cat <<'EOF'
 Usage: ./restore.sh [options]
 
 Copies files from ./home into $HOME. Existing files are skipped unless
---force is given. Package lists are never installed automatically; the
-commands to do so are printed at the end.
+--force is given; with --force they are first backed up to
+~/.local/state/rice-backups/<timestamp>/. Package lists are never installed
+automatically; the commands to do so are printed at the end.
 
 Options:
-  -f, --force          Overwrite existing files
+  -f, --force          Overwrite existing files (old files are backed up first)
   -n, --dry-run        Show what would be copied, make no changes
   -h, --help           Show this help
 EOF
@@ -63,6 +66,11 @@ while IFS= read -r line || [[ -n "$line" ]]; do
       skipped=$((skipped + 1))
       continue
     fi
+    if (( ! DRY_RUN )); then
+      backup_dir="$BACKUP_ROOT/$STAMP/$(dirname -- "$line")"
+      mkdir -p -- "$backup_dir"
+      cp -a -- "$dst" "$backup_dir/"
+    fi
   fi
 
   if [[ -d "$src" && ! -L "$src" ]]; then
@@ -87,6 +95,9 @@ if (( DRY_RUN )); then
 fi
 if (( skipped > 0 && ! FORCE )); then
   echo "    Re-run with --force to overwrite the skipped paths."
+fi
+if [[ -d "$BACKUP_ROOT/$STAMP" ]]; then
+  echo "    Previous files were backed up to $BACKUP_ROOT/$STAMP"
 fi
 
 cat <<EOF
