@@ -1,0 +1,40 @@
+Terminal Keybinds — fish 4.9.3
+================================
+Editing
+  Ctrl+A / Ctrl+E ........ start / end of line
+  Ctrl+U ................. delete to start of line
+  Ctrl+K ................. delete to end of line
+  Ctrl+W ................. delete previous path component
+  Alt+Backspace .......... delete previous word
+  Alt+D .................. delete next word
+  Ctrl+Y / Alt+Y ......... yank / yank-pop
+  Ctrl+T / Alt+T ......... swap chars / words
+  Alt+U / Alt+C .......... uppercase / capitalize word
+  Ctrl+Z / Ctrl+Shift+Z .. undo / redo
+  Alt+# .................. comment / uncomment line
+  Alt+Enter .............. insert newline
+  Alt+S .................. prepend sudo
+History & Suggestions
+  Ctrl+R ................. history pager (search)
+  Ctrl+P / Ctrl+N ........ previous / next entry
+  Alt+Up / Alt+Down ...... search history by current token
+  Alt+. .................. same, insert matching token
+  Right / End ............ accept autosuggestion
+  Alt+Right / Alt+Left ... jump dirs / move by word
+  Ctrl+Right / Ctrl+Left . move by token
+Completion & Help
+  Tab .................... complete (again for menu)
+  Shift+Tab .............. complete and search
+  Alt+F / Alt+B .......... move word forward / back
+  Alt+O .................. preview current file
+  Alt+W .................. what is this command
+  Alt+H / F1 ............. open man page for command
+  Alt+E / Alt+V .......... edit line in $EDITOR
+  Ctrl+L ................. clear screen
+  Ctrl+X / Ctrl+V ........ copy / paste (fish clipboard)
+Shell
+  Ctrl+C ................. cancel line / command
+  Ctrl+D ................. exit (on empty line)
+  Esc / Ctrl+G ........... cancel / abort
+  Ctrl+Space ............. insert one space (no completion)
+  pgup / pgdn ............ first / last history entry

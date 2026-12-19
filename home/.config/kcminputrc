@@ -1,0 +1,6 @@
+[Libinput][1739][0][Synaptics TM3266-010]
+PointerAcceleration=0.120
+ScrollFactor=2
+
+[Mouse]
+cursorTheme=catppuccin-mocha-lavender-cursors

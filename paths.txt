@@ -1,0 +1,97 @@
+# Paths relative to $HOME that are backed up into home/ and restored from it.
+# One path per line. Lines starting with # are ignored.
+# Add new files or directories here to include them in the sync.
+
+# ── Shell ────────────────────────────────────────────────────────────────────
+.bashrc
+.bash_profile
+.bash_logout
+.zshrc
+
+# ── GTK / Qt / fonts / cursors ───────────────────────────────────────────────
+.gtkrc-2.0
+.face
+.config/gtk-3.0
+.config/gtk-4.0
+.config/qt5ct
+.config/qt6ct
+.config/fontconfig
+.config/xsettingsd
+.config/papirus-folders
+.config/menus
+.local/share/color-schemes
+.local/share/aurorae
+.local/share/plasma/look-and-feel
+.local/share/icons/catppuccin-mocha-lavender-cursors
+.local/share/noctalia-cursor
+.local/share/fonts
+
+# ── KDE Plasma ───────────────────────────────────────────────────────────────
+.config/KDE
+.config/kdedefaults
+.config/arkrc
+.config/bluedevilglobalrc
+.config/dolphinrc
+.config/gwenviewrc
+.config/kaccessrc
+.config/kactivitymanagerdrc
+.config/kamosorc
+.config/kcminputrc
+.config/kded5rc
+.config/kdeglobals
+.config/kfontinstuirc
+.config/kglobalshortcutsrc
+.config/kiorc
+.config/kmenueditrc
+.config/konsolerc
+.config/konsolesshconfig
+.config/kscreenlockerrc
+.config/ksplashrc
+.config/ktimezonedrc
+.config/kwalletrc
+.config/kwinoutputconfig.json
+.config/kwinrc
+.config/plasma-localerc
+.config/plasmanotifyrc
+.config/plasma-org.kde.plasma.desktop-appletsrc
+.config/plasmashellrc
+.config/powerdevilrc
+.config/powermanagementprofilesrc
+.config/spectaclerc
+.config/systemmonitorrc
+.config/trashrc
+.config/mimeapps.list
+.config/pavucontrol.ini
+.config/QtProject.conf
+.config/user-dirs.dirs
+.config/user-dirs.locale
+
+# ── Terminal / CLI tools ─────────────────────────────────────────────────────
+.config/fish
+.config/kitty
+.config/bat
+.config/btop
+.config/fastfetch
+.config/micro
+.config/nvim
+
+# ── Text editors ─────────────────────────────────────────────────────────────
+.config/kate
+.config/katerc
+.config/katevirc
+.config/kate-externaltoolspluginrc
+
+# ── Other apps ───────────────────────────────────────────────────────────────
+.config/opencode
+.config/noctalia
+.config/umbriel
+.config/luciole
+.config/shelly
+.config/cachyos
+.config/CachyOS
+.config/cachyos-hello.json
+.local/state/noctalia/settings.toml
+.local/state/noctalia/kwin-active-window.js
+
+# ── Wallpapers ───────────────────────────────────────────────────────────────
+Pictures/Wallpapers

@@ -1,0 +1,12 @@
+[General]
+LastUsedVersion=210800
+
+[MainWindow]
+MenuBar=Disabled
+
+[Recent Files]
+File1[$e]=$HOME/Pictures/Wallpapers/undefined - Imgur.jpg
+Name1[$e]=undefined - Imgur.jpg
+
+[SideBar]
+InformationSplitterSizes=0,0

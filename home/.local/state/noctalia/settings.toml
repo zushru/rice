@@ -1,0 +1,233 @@
+config_version = 20
+
+[accessibility]
+font_scale = 0.9500000067055225
+
+[audio]
+enable_overdrive = true
+
+[bar.default]
+background_opacity = 0.7499999832361937
+capsule_fill = "surface_container_high"
+capsule_foreground = "primary"
+center = [ "cat_2", "clock" ]
+end = [ "media", "audio_visualizer", "network_rx", "notifications", "bluetooth", "battery", "session" ]
+font_scale = 0.9699999857693911
+layer = "auto"
+padding = 10
+scale = 0.9000000059604645
+start = [ "workspaces", "cat" ]
+thickness = 27
+widget_spacing = 5
+
+[battery]
+warning_threshold = 40
+
+[bluetooth]
+connect_when_enabled = true
+connection_notifications = true
+
+[control_center]
+hidden_tabs = [ "weather", "calendar" ]
+sidebar = "full"
+
+[desktop_widgets]
+schema_version = 2
+widget_order = [ "desktop-widget-0000000000000001" ]
+
+    [desktop_widgets.grid]
+    cell_size = 8
+    major_interval = 4
+    visible = true
+
+    [desktop_widgets.widget.desktop-widget-0000000000000001]
+    box_height = 400.0
+    box_width = 416.0
+    cx = 1680.0
+    cy = 244.0
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "fancy_audio_visualizer"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000001.settings]
+        background = false
+        background_color = "surface"
+        background_opacity = 0.8
+        background_padding = 10
+        background_radius = 12
+        bar_width = 0.30000000000000004
+        bloom_intensity = 0.4
+        fade_when_idle = true
+        inner_diameter = 0.45
+        primary_color = "primary"
+        ring_opacity = 0.4
+        rotation_speed = 0.5
+        secondary_color = "secondary"
+        sensitivity = 1.7000000000000002
+        visualization_mode = "bars_rings"
+        wave_thickness = 1.0
+
+[dock]
+auto_hide = true
+
+[idle]
+behavior_order = [ "lock", "screen-off" ]
+
+    [idle.behavior.lock]
+    action = "lock"
+    enabled = true
+    timeout = 300
+
+    [idle.behavior.screen-off]
+    action = "screen_off"
+    enabled = true
+    locked_timeout = 60
+    timeout = 660
+
+[lockscreen]
+enabled = true
+lock_before_suspend = true
+
+[lockscreen_widgets]
+enabled = true
+schema_version = 2
+widget_order = [ "lockscreen-login-box@eDP-1" ]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0000610351562
+    cy = 834.2999877929688
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+[plugin_settings."alexander/screen-toolkit"]
+upload-provider = "pomf"
+
+[plugin_settings."dotnetrob/cat"]
+panel_placement = "floating"
+
+[plugin_settings."ishan0121/wallpaper-deck"]
+default_sort_mode = "colour"
+extra_wallpaper_dir = "/home/zushru/Pictures/Wallpapers"
+
+[plugins]
+enabled = [ "dotnetrob/cat", "noctalia/notes", "ishan0121/wallpaper-deck", "alexander/screen-toolkit", "noctalia/bongocat" ]
+
+[shell]
+corner_radius_scale = 0.5000000074505806
+font_family = "JetBrainsMono Nerd Font"
+password_style = "random"
+polkit_agent = true
+screen_time_enabled = true
+umbriel_audio_provider_enabled = true
+umbriel_overview_close_on_launch_enabled = true
+umbriel_overview_type_to_launch_enabled = true
+
+    [shell.launcher]
+    category_icons_only = true
+    compact = true
+    layout = "simple"
+    show_app_origin_indicator = false
+    show_icons = false
+    width = 780
+
+    [shell.panel]
+    control_center_placement = "floating"
+    control_center_position = "center"
+    session_placement = "floating"
+    session_position = "center"
+    transparency_mode = "glass"
+    wallpaper_placement = "floating"
+    wallpaper_position = "center"
+    wallpaper_show_names = false
+
+    [shell.screen_corners]
+    size = 1
+
+[theme]
+builtin = "Catppuccin"
+community_palette = "Cattppuccin Abyssal"
+pure_black_dark = true
+source = "wallpaper"
+wallpaper_scheme = "m3-content"
+
+    [theme.templates]
+    builtin_ids = [ "kitty", "luciole", "qt", "umbriel" ]
+    community_ids = [ "opencode", "chromium-based", "libreoffice", "micro", "neovim", "fastfetch" ]
+
+[wallpaper]
+directory = "/home/zushru/Pictures/Wallpapers"
+
+    [wallpaper.default]
+    path = "/home/zushru/Pictures/Wallpapers/1.jpg"
+
+    [wallpaper.last]
+    path = "/home/zushru/Pictures/Wallpapers/1.jpg"
+
+    [wallpaper.monitors.eDP-1]
+    path = "/home/zushru/Pictures/Wallpapers/1.jpg"
+
+    [[wallpaper.favorite]]
+    path = "/home/zushru/Pictures/Wallpapers/deep-forest-with-wooden-stairs.png"
+
+[widget.active_window]
+enabled = false
+
+[widget.audio_visualizer]
+mirrored = false
+width = 60
+
+[widget.cat]
+cat_size = 35
+run_threshold = 30
+show_cpu_percent = true
+type = "dotnetrob/cat:cat"
+walk_threshold = 10
+
+[widget.cat_2]
+audio_spectrum = true
+scale = 1.1500000000000001
+tappy_mode = true
+type = "noctalia/bongocat:cat"
+
+[widget.media]
+artist_first = true
+hide_when_no_media = true
+max_length = 450
+
+[widget.network_rx]
+visualization = "none"
+
+[widget.taskbar]
+prefer_symbolic_icons = true
+show_active_indicator = false
+show_running = false

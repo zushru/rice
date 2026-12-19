@@ -1,0 +1,282 @@
+# Umbriel compositor configuration
+# Validate with: umbriel config validate -c ~/.config/umbriel/config.toml
+
+# ── Includes ──────────────────────────────────────────────────────────────────
+
+[include]
+files = []
+
+# ── General ───────────────────────────────────────────────────────────────────
+
+[general]
+autostart = ["noctalia"]
+xwayland = true
+show_cheatsheet = false
+
+[environment]
+QT_QPA_PLATFORMTHEME = "qt6ct"
+QT_QPA_PLATFORM = "wayland"
+
+# ── Outputs ───────────────────────────────────────────────────────────────────
+
+[output.eDP-1]
+mode = "highest_refresh"
+position = [0, 0]
+scale = 1
+min_workspaces = 1
+
+# ── Appearance ────────────────────────────────────────────────────────────────
+
+[appearance]
+prefer_no_csd = true
+border_width = 2
+corner_radius = 3
+
+[appearance.title_bar]
+font = "JetBrainsMono Nerd Font 10"
+
+[appearance.tab_bar]
+font = "JetBrainsMono Nerd Font 10"
+
+[appearance.blur]
+radius = 3
+passes = 2
+optimized = true
+
+# ── Overview ──────────────────────────────────────────────────────────────────
+
+[overview]
+background_blur = true
+workspace_wallpaper = true
+shortcuts = false
+
+[colors.overview]
+workspace_background = "#00000000"
+
+# ── Input ─────────────────────────────────────────────────────────────────────
+
+[input.mouse]
+natural_scroll = false
+left_handed = false
+accel_profile = "flat"
+sensitivity = 0.0
+
+[input.keyboard]
+numlock_toggle = true
+
+[input.cursor]
+theme = "catppuccin-mocha-lavender-cursors"
+size = 24
+
+# ── Layout ────────────────────────────────────────────────────────────────────
+
+[layout]
+extent_presets = [0.333, 0.5, 0.667]
+
+[layout.scrolling]
+default_extent_fraction = 0.5
+center_underfull_strip = false
+
+# ── Keybinds ──────────────────────────────────────────────────────────────────
+
+[keybinds]
+
+# Launchers & applications
+"Mod" = "spawn noctalia msg panel-toggle launcher"
+"Mod+Return" = { action = "spawn kitty", repeat = false }
+"Mod+Tab" = "spawn noctalia msg bar-toggle"
+"Mod+D" = "spawn chatgpt"
+"Mod+B" = { action = "spawn helium-browser --password-store=basic" }
+"Mod+P" = "spawn helium-browser  --password-store=basic --incognito"
+"Mod+E" = { action = "spawn luciole" }
+"Mod+Shift+J" = { action = "spawn kitty -e btop", repeat = false }
+"Mod+Apostrophe" = { action = "spawn kcalc", repeat = false }
+"Mod+C" = { action = "spawn kitty micro ~/.config/umbriel/config.toml" }
+
+# Noctalia panels
+"Mod+V" = { action = "spawn noctalia msg panel-toggle clipboard" }
+"Mod+Backspace" = { action = "spawn noctalia msg panel-toggle session" }
+"Alt+Shift+W" = { action = "spawn noctalia msg panel-toggle ishan0121/wallpaper-deck:picker" }
+"Alt+Shift+S" = { action = "spawn noctalia msg screenshot-region" }
+"Alt+S" = { action = "spawn noctalia msg settings-toggle" }
+"Alt+A" = { action = "spawn noctalia msg panel-toggle control-center" }
+
+# Screen Toolkit
+"Mod+Shift+P" = { action = "spawn noctalia msg panel-toggle alexander/screen-toolkit:panel", repeat = false }
+"Mod+Shift+L" = { action = "spawn noctalia msg plugin alexander/screen-toolkit:service all lens", repeat = false }
+"Mod+Shift+O" = { action = "spawn noctalia msg plugin alexander/screen-toolkit:service all ocr", repeat = false }
+
+# Window management
+"Alt+Q" = { action = "window-close", repeat = false }
+"Alt+P" = { action = "window-close", repeat = false }
+"Alt+Tab" = { action = "window-focus-next" }
+"Mod+Left" = "window-focus-left"
+"Mod+Down" = "window-focus-down"
+"Mod+Up" = "window-focus-up"
+"Mod+Right" = "window-focus-right"
+"Mod+Ctrl+H" = "window-focus-left"
+"Mod+Ctrl+J" = "window-focus-down"
+"Mod+Ctrl+K" = "window-focus-up"
+"Mod+Ctrl+L" = "window-focus-right"
+"Mod+Ctrl+Tab" = "window-focus-next"
+"Mod+Comma" = { action = "window-toggle-floating", repeat = false }
+"Mod+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
+"Alt+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Alt+F" = { action = "window-toggle-maximize", repeat = false }
+
+# Column & extent adjustment
+"Mod+Alt+Left" = "column-move-left"
+"Mod+Alt+Down" = "window-move-down"
+"Mod+Alt+Up" = "window-move-up"
+"Mod+Alt+Right" = "column-move-right"
+"Mod+R" = "window-cycle-primary-extent"
+"Mod+Shift+R" = "window-cycle-primary-extent-back"
+"Mod+Minus" = "window-modify-primary-extent -0.02"
+"Mod+Equal" = "window-modify-primary-extent +0.02"
+"Mod+Ctrl+Minus" = "window-modify-secondary-extent -0.02"
+"Mod+Ctrl+Equal" = "window-modify-secondary-extent +0.02"
+"Mod+BracketLeft" = "window-consume-left"
+"Mod+BracketRight" = "window-consume-right"
+"Mod+Ctrl+BracketLeft" = "window-consume-from-left"
+"Mod+Ctrl+BracketRight" = "window-consume-from-right"
+
+# Scratchpad
+"Mod+Space" = "scratchpad-toggle terminal"
+"Mod+Shift+Space" = { action = "window-move-to-scratchpad terminal", repeat = false }
+"Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad terminal", repeat = false }
+
+# Workspaces & overview
+"Mod+W" = { action = "overview-toggle", repeat = false }
+"Mod+WheelUp" = { action = "workspace-previous" }
+"Mod+WheelDown" = { action = "workspace-next" }
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+6" = "workspace-switch --index 6"
+"Mod+7" = "workspace-switch --index 7"
+"Mod+Shift+1" = "window-move-to-workspace --index 1"
+"Mod+Shift+2" = "window-move-to-workspace --index 2"
+"Mod+Shift+3" = "window-move-to-workspace --index 3"
+"Mod+Shift+4" = "window-move-to-workspace --index 4"
+"Mod+Shift+5" = "window-move-to-workspace --index 5"
+"Mod+Shift+6" = "window-move-to-workspace --index 6"
+"Mod+Shift+7" = "window-move-to-workspace --index 7"
+"Mod+N" = "workspace-next"
+"Mod+Shift+N" = "window-move-to-workspace-next"
+
+# Session
+"Mod+L" = { action = "spawn loginctl lock-session", repeat = false }
+"Mod+Escape" = { action = "session-quit" }
+
+# Media & brightness
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+
+# ── Window rules ──────────────────────────────────────────────────────────────
+
+# Blur every window
+[[window_rule]]
+blur = true
+
+# Noctalia shell
+[[window_rule]]
+match.app_id = "^dev.noctalia.Noctalia$"
+default_floating = false
+default_maximize = true
+
+# Share picker
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielSharePicker$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+# Picture-in-picture
+[[window_rule]]
+match.title = "^(Picture-in-Picture|Picture in picture)$"
+default_floating = true
+default_maximize = false
+default_position = { x = 20, y = 20, anchor = "bottom_right" }
+
+# Desktop notification toasts
+[[window_rule]]
+match.title = "^notificationtoasts_.+_desktop"
+default_position = { x = 0, y = 0, anchor = "bottom_right" }
+default_focused = false
+default_pinned = true
+
+# Vesktop -> workspace 2
+[[window_rule]]
+match.app_id = "^vesktop$"
+default_workspace = 2
+default_maximize = true
+default_focused = false
+focus_on_activate = false
+
+# Pavucontrol
+[[window_rule]]
+match.app_id = "pavucontrol"
+default_floating = true
+default_floating_size_px = { width = 1200, height = 800 }
+
+# Steam -> workspace 6
+[[window_rule]]
+match.app_id = "steam"
+default_workspace = 6
+default_maximize = true
+default_focused = false
+focus_on_activate = false
+
+# Maximized apps
+[[window_rule]]
+match.app_id = "photopea"
+default_maximize = true
+
+[[window_rule]]
+match.app_id = "obs"
+default_maximize = true
+
+# Calculator
+[[window_rule]]
+match.app_id = "Calculator"
+default_floating = true
+default_floating_size_px = { width = 400, height = 600 }
+
+# Luciole chooser
+[[window_rule]]
+match.app_id = "dev.noctalia.luciole-chooser"
+default_floating = true
+default_floating_size_px = { width = 1250, height = 850 }
+
+# ── Layer rules ───────────────────────────────────────────────────────────────
+
+# Blur Noctalia surfaces
+[[layer_rule]]
+match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
+blur = true
+blur_ignore_alpha = 0.5
+blur_popups = true
+
+# Unoptimized blur for specific Noctalia surfaces
+[[layer_rule]]
+match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
+blur_optimized = false
+
+# ── Scratchpads ───────────────────────────────────────────────────────────────
+
+[[scratchpad]]
+name = "terminal"
+spawn_when_empty = "kitty"
+hide_when_empty = true
+modal = true
+capture_launches = false
+
+[include.optional]
+files = ["noctalia.toml"]

@@ -1,0 +1,15 @@
+# rsync exclude patterns applied in both directions (backup and restore).
+# Runtime state, logs and credentials that live inside backed-up directories.
+
+# Local opencode service credentials (not configuration)
+service.json
+
+# Generated / transient files
+last-run.log
+__pycache__/
+*.pyc
+
+# micro editor runtime data
+backups/
+buffers/
+syntax/
