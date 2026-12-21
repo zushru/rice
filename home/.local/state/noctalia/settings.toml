@@ -22,9 +22,9 @@ order = [ "default" ]
     margin_ends = 75
     padding = 4
     radius = 5
-    scale = 0.9000000059604645
+    scale = 0.7500000037252903
     start = [ "workspaces", "privacy" ]
-    thickness = 20
+    thickness = 17
     widget_spacing = 5
 
 [battery]
@@ -49,12 +49,12 @@ widget_order = [ "desktop-widget-0000000000000001" ]
 
     [desktop_widgets.widget.desktop-widget-0000000000000001]
     box_height = 88.0
-    box_width = 1920.0
-    cx = 1129.0
-    cy = 1213.5555419921875
+    box_width = 2256.0
+    cx = 1066.9722900390625
+    cy = 1159.842529296875
     output = "eDP-1"
-    placement_height = 1270.0
-    placement_width = 2258.0
+    placement_height = 1200.0
+    placement_width = 2133.0
     rotation = 0.0
     type = "audio_visualizer"
 
@@ -62,7 +62,7 @@ widget_order = [ "desktop-widget-0000000000000001" ]
         background = false
         background_opacity = 0.14
         background_radius = 27
-        bands = 72
+        bands = 84
         centered = false
         color_1 = "primary"
         color_2 = "primary_container"
@@ -105,11 +105,11 @@ widget_order = [ "lockscreen-login-box@eDP-1" ]
     [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
     box_height = 196.0
     box_width = 810.0
-    cx = 1129.0001220703125
-    cy = 981.0750122070312
+    cx = 1066.500244140625
+    cy = 927.0001220703125
     output = "eDP-1"
-    placement_height = 1270.0
-    placement_width = 2258.0
+    placement_height = 1200.0
+    placement_width = 2133.0
     rotation = 0.0
     type = "login_box"
 
@@ -179,7 +179,7 @@ umbriel_overview_type_to_launch_enabled = true
 
     [shell.screen_corners]
     enabled = true
-    size = 10
+    size = 5
 
     [shell.shadow]
     alpha = 0.8199999816715717
@@ -193,7 +193,7 @@ wallpaper_scheme = "m3-content"
 
     [theme.templates]
     builtin_ids = [ "kcolorscheme", "kitty", "luciole", "qt", "umbriel" ]
-    community_ids = [ "opencode", "chromium-based", "libreoffice", "micro", "neovim", "fastfetch" ]
+    community_ids = [ "opencode", "ungoogled-chromium", "libreoffice", "micro", "neovim", "obsidian", "fastfetch", "tmux" ]
 
 [wallpaper]
 directory = "/home/zushru/Pictures/Wallpapers"
@@ -202,13 +202,13 @@ transition = [ "crt", "zoom" ]
 transition_on_startup = true
 
     [wallpaper.default]
-    path = "/home/zushru/Pictures/Wallpapers/1.jpg"
+    path = "/home/zushru/Pictures/Wallpapers/449708726_1796365266191417.jpg"
 
     [wallpaper.last]
-    path = "/home/zushru/Pictures/Wallpapers/1.jpg"
+    path = "/home/zushru/Pictures/Wallpapers/449708726_1796365266191417.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/zushru/Pictures/Wallpapers/1.jpg"
+    path = "/home/zushru/Pictures/Wallpapers/449708726_1796365266191417.jpg"
 
 [widget.active_window]
 enabled = false

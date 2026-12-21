@@ -8,10 +8,16 @@ service.json
 auth.json
 credentials.json
 device-key.json
+hosts.yml
 *.pem
 *.key
 id_rsa*
 id_ed25519*
+
+# Installed binaries / generated tool symlinks in ~/.local/bin (reinstall instead)
+/gh
+/pio
+/platformio
 
 # Generated / transient files
 last-run.log

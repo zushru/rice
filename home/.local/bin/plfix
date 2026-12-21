@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+dir=/var/lib/plasmalogin/.config
+file="$dir/plasma-login-wallpaperrc"
+
+if (( EUID != 0 )); then
+  exec sudo "$0" "$@"
+fi
+
+id plasmalogin >/dev/null 2>&1 || {
+  echo "Error: plasmalogin account not found." >&2
+  exit 1
+}
+
+install -d -o plasmalogin -g plasmalogin -m 0750 "$dir"
+
+if [[ -L "$file" ]]; then
+  echo "Error: refusing to modify symlink: $file" >&2
+  exit 1
+fi
+
+if [[ ! -e "$file" ]]; then
+  install -o plasmalogin -g plasmalogin -m 0640 /dev/null "$file"
+else
+  chown plasmalogin:plasmalogin "$file"
+  chmod 0640 "$file"
+fi
+
+echo "Fixed Plasma Login wallpaper config permissions."

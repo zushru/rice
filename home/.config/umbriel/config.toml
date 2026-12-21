@@ -19,7 +19,7 @@ QT_QPA_PLATFORM = "wayland"
 [output.eDP-1]
 mode = "highest_refresh"
 position = [0, 0]
-scale = 0.85
+scale = 0.9
 min_workspaces = 1
 
 # ── Appearance ────────────────────────────────────────────────────────────────
@@ -130,7 +130,7 @@ center_underfull_strip = false
 "Mod+Alt+Down" = "window-move-down"
 "Mod+Alt+Up" = "window-move-up"
 "Mod+Alt+Right" = "column-move-right"
-"Mod+D" = "workspace-set-layout toggle scrolling dwindle"
+"Mod+Shift+W" = "workspace-set-layout toggle scrolling dwindle"
 "Mod+R" = "window-cycle-primary-extent"
 "Mod+Shift+R" = "window-cycle-primary-extent-back"
 "Mod+Minus" = "window-modify-primary-extent -0.02"

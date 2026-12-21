@@ -1,0 +1,11 @@
+[Unit]
+Description=Apply performance on AC power and powersave on battery
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/ac-power-mode.sh --watch
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

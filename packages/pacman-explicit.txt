@@ -2,6 +2,7 @@ accountsservice
 alsa-firmware
 alsa-plugins
 alsa-utils
+antigravity
 ark
 awesome-terminal-fonts
 base
@@ -70,6 +71,7 @@ ffmpegthumbs
 filelight
 flatpak
 fsarchiver
+fuse2
 fwupd
 git
 glances
@@ -83,6 +85,7 @@ gst-plugin-pipewire
 gst-plugin-va
 gst-plugins-bad
 gst-plugins-ugly
+gvfs-mtp
 gwenview
 haruna
 hdparm
@@ -100,6 +103,7 @@ kcalc
 kde-gtk-config
 kdeconnect
 kdegraphics-thumbnailers
+kdenlive
 kdeplasma-addons
 kdialog
 kinfocenter
@@ -119,6 +123,8 @@ libopenraw
 libreoffice-fresh
 linux-cachyos-bore
 linux-cachyos-bore-headers
+linux-cachyos-lts
+linux-cachyos-lts-headers
 linux-firmware
 localsend
 logrotate
@@ -190,6 +196,7 @@ sbctl
 sbsigntools
 sg3_utils
 shelly
+shelly-flatpak-backend
 slurp
 smartmontools
 snapper

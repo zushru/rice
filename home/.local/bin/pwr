@@ -1,0 +1,673 @@
+#!/bin/sh
+# pwr — manage AC/battery auto mode (performance on AC, powersave on battery).
+#
+# Thin front-end for ~/.local/bin/ac-power-mode.sh and its user service.
+# Usage: pwr [status|ac|battery|auto|on|off|restart|logs|config|menu|help]
+
+set -u
+PATH=/usr/bin:/bin
+
+SELF_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+SELF="$SELF_DIR/${0##*/}"
+APM="$SELF_DIR/ac-power-mode.sh"
+SERVICE=ac-power-mode.service
+LOADER_CONF=/etc/scx_loader.toml
+POLKIT_RULE=/etc/polkit-1/rules.d/49-scx-loader-noauth.rules
+
+init_colors() {
+    if [ -t 1 ] && [ -z "${NO_COLOR:-}" ] && [ -z "${PWR_PLAIN:-}" ]; then
+        C_OK=$(printf '\033[32m')
+        C_WARN=$(printf '\033[33m')
+        C_ERR=$(printf '\033[31m')
+        C_DIM=$(printf '\033[2m')
+        C_RST=$(printf '\033[0m')
+    else
+        C_OK= C_WARN= C_ERR= C_DIM= C_RST=
+    fi
+}
+
+# Read a constant from the main script so there is a single source of truth.
+conf() {
+    _v=$(sed -n "s/^$1=//p" "$APM" 2>/dev/null | head -n 1 | sed -e "s/^'//" -e "s/'$//" -e 's/^"//' -e 's/"$//')
+    printf '%s' "$_v"
+}
+
+AC=$(conf AC);                   [ -n "$AC" ] || AC=/sys/class/power_supply/ADP1/online
+SCHED=$(conf SCHED);             [ -n "$SCHED" ] || SCHED=scx_lavd
+SCHED_STATE=$(conf SCHED_STATE); [ -n "$SCHED_STATE" ] || SCHED_STATE=/sys/kernel/sched_ext/state
+AC_PROFILE=$(conf AC_PROFILE);   [ -n "$AC_PROFILE" ] || AC_PROFILE=performance
+BAT_PROFILE=$(conf BAT_PROFILE); [ -n "$BAT_PROFILE" ] || BAT_PROFILE=power-saver
+AC_ARGS=$(conf AC_ARGS);         [ -n "$AC_ARGS" ] || AC_ARGS='--performance --pinned-slice-us 500'
+BAT_ARGS=$(conf BAT_ARGS);       [ -n "$BAT_ARGS" ] || BAT_ARGS='--powersave --pinned-slice-us 500'
+
+read_ac() {
+    _s=
+    read -r _s < "$AC" 2>/dev/null || :
+    case "$_s" in 0|1) printf '%s\n' "$_s" ;; esac
+}
+
+get_profile() {
+    _p=$(powerprofilesctl get 2>/dev/null) || _p=unavailable
+    printf '%s\n' "${_p:-unavailable}"
+}
+
+get_epp() {
+    _e=$(cat /sys/devices/system/cpu/cpu0/cpufreq/energy_performance_preference 2>/dev/null) || _e=unavailable
+    printf '%s\n' "${_e:-unavailable}"
+}
+
+get_sched_state() {
+    _s=$(cat "$SCHED_STATE" 2>/dev/null) || _s=unavailable
+    printf '%s\n' "${_s:-unavailable}"
+}
+
+# Sets PWR_SCHED_PID and PWR_SCHED_CMD; cmd is empty if none/multiple.
+read_sched() {
+    PWR_SCHED_PID= PWR_SCHED_CMD=
+    set -- $(pgrep -x "$SCHED" 2>/dev/null || :)
+    [ "$#" -eq 1 ] || return 0
+    PWR_SCHED_PID=$1
+    _c=$(tr '\0' ' ' < "/proc/$1/cmdline" 2>/dev/null) || return 0
+    PWR_SCHED_CMD=${_c% }
+}
+
+svc_state() {
+    _v=$(systemctl --user "$1" "$SERVICE" 2>/dev/null) || :
+    printf '%s\n' "${_v:-unknown}"
+}
+
+# Collect the current state into ST_* variables (used by CLI and TUI).
+collect_status() {
+    ST_AC=$(read_ac)
+    ST_PROFILE=$(get_profile)
+    ST_EPP=$(get_epp)
+    ST_SCHED_STATE=$(get_sched_state)
+    read_sched
+    ST_SCHED_CMD=$PWR_SCHED_CMD
+    ST_SCHED_PID=$PWR_SCHED_PID
+    ST_WATCH_ACTIVE=$(svc_state is-active)
+    ST_WATCH_ENABLED=$(svc_state is-enabled)
+
+    ST_LABEL= ST_EXP_PROFILE= ST_EXP_ARGS= ST_MATCH=unknown
+    case "$ST_AC" in
+        1) ST_LABEL=AC; ST_EXP_PROFILE=$AC_PROFILE; ST_EXP_ARGS=$AC_ARGS ;;
+        0) ST_LABEL=battery; ST_EXP_PROFILE=$BAT_PROFILE; ST_EXP_ARGS=$BAT_ARGS ;;
+    esac
+    if [ -n "$ST_LABEL" ]; then
+        if [ "$ST_PROFILE" = "$ST_EXP_PROFILE" ] \
+            && [ "$ST_SCHED_STATE" = enabled ] \
+            && [ "$ST_SCHED_CMD" = "$SCHED $ST_EXP_ARGS" ]; then
+            ST_MATCH=1
+        else
+            ST_MATCH=0
+        fi
+    fi
+    if [ "$ST_WATCH_ACTIVE" = active ]; then ST_WATCHER_ON=1; else ST_WATCHER_ON=0; fi
+}
+
+service_note() {
+    if [ "$1" != active ]; then
+        printf '%s(automatic switching off)%s' "$C_WARN" "$C_RST"
+    elif [ "$2" != enabled ]; then
+        printf '%s(not enabled at login)%s' "$C_WARN" "$C_RST"
+    fi
+}
+
+# Prints plain status text for the CLI.
+status_text() {
+    init_colors
+    collect_status
+    case "$ST_AC" in
+        1) _src="AC (plugged in)" ;;
+        0) _src="battery" ;;
+        *) _src="unknown (cannot read $AC)" ;;
+    esac
+    if [ -n "$ST_SCHED_CMD" ]; then
+        _sched="$ST_SCHED_STATE  ${ST_SCHED_CMD} (pid $ST_SCHED_PID)"
+    else
+        _sched="$ST_SCHED_STATE  ${SCHED} not running"
+    fi
+    _watcher="$ST_WATCH_ACTIVE, $ST_WATCH_ENABLED"
+    _mark_ok="${C_OK}ok${C_RST}"
+    _mark_diff="${C_WARN}DIFF${C_RST}"
+
+    printf 'Power source : %s\n' "$_src"
+    if [ -n "$ST_LABEL" ]; then
+        if [ "$ST_PROFILE" = "$ST_EXP_PROFILE" ]; then _pm="$_mark_ok"; else _pm="$_mark_diff (expected $ST_EXP_PROFILE)"; fi
+        if [ "$ST_SCHED_STATE" = enabled ] && [ "$ST_SCHED_CMD" = "$SCHED $ST_EXP_ARGS" ]; then
+            _sm="$_mark_ok"
+        else
+            _sm="$_mark_diff (expected $SCHED $ST_EXP_ARGS)"
+        fi
+        printf 'Profile      : %s %s\n' "$ST_PROFILE" "$_pm"
+    else
+        printf 'Profile      : %s\n' "$ST_PROFILE"
+    fi
+    printf 'EPP          : %s\n' "$ST_EPP"
+    if [ -n "$ST_LABEL" ]; then
+        printf 'Scheduler    : %s %s\n' "$_sched" "$_sm"
+    else
+        printf 'Scheduler    : %s\n' "$_sched"
+    fi
+    _note=$(service_note "$ST_WATCH_ACTIVE" "$ST_WATCH_ENABLED")
+    if [ -n "$_note" ]; then
+        printf 'Watcher      : %s %s\n' "$_watcher" "$_note"
+    else
+        printf 'Watcher      : %s\n' "$_watcher"
+    fi
+    printf '\n'
+
+    if [ -z "$ST_LABEL" ]; then
+        printf '%sCannot determine power source; auto policy not checked.%s\n' "$C_WARN" "$C_RST"
+    elif [ "$ST_MATCH" = 1 ]; then
+        printf '%sState matches auto policy for %s.%s\n' "$C_OK" "$ST_LABEL" "$C_RST"
+    else
+        printf '%sState does NOT match auto policy for %s (manual override or failed apply).%s\n' "$C_WARN" "$ST_LABEL" "$C_RST"
+        printf "Run 'pwr auto' to apply the policy for the current power source.\n"
+    fi
+    if [ "$ST_WATCH_ACTIVE" != active ]; then
+        printf "%sWatcher is not active; automatic switching is off (run 'pwr on').%s\n" "$C_WARN" "$C_RST"
+    fi
+}
+
+print_status() {
+    init_colors
+    printf '%spwr — AC/battery auto mode%s\n\n' "$C_DIM" "$C_RST"
+    status_text
+}
+
+# Machine-readable state for the TUI (key=value lines).
+print_data() {
+    collect_status
+    case "$ST_AC" in
+        1) _src='AC (plugged in)' ;;
+        0) _src=battery ;;
+        *) _src=unknown ;;
+    esac
+    printf 'AC=%s\n' "$ST_AC"
+    printf 'SRC=%s\n' "$_src"
+    printf 'PROFILE=%s\n' "$ST_PROFILE"
+    printf 'EPP=%s\n' "$ST_EPP"
+    printf 'SCHED_STATE=%s\n' "$ST_SCHED_STATE"
+    printf 'SCHED_CMD=%s\n' "$ST_SCHED_CMD"
+    printf 'SCHED_PID=%s\n' "$ST_SCHED_PID"
+    printf 'WATCH_ACTIVE=%s\n' "$ST_WATCH_ACTIVE"
+    printf 'WATCH_ENABLED=%s\n' "$ST_WATCH_ENABLED"
+    printf 'LABEL=%s\n' "$ST_LABEL"
+    printf 'EXP_PROFILE=%s\n' "$ST_EXP_PROFILE"
+    printf 'EXP_ARGS=%s\n' "$ST_EXP_ARGS"
+    if [ -n "$ST_LABEL" ]; then
+        printf 'EXPECTED=%s %s\n' "$SCHED" "$ST_EXP_ARGS"
+    else
+        printf 'EXPECTED=\n'
+    fi
+    printf 'MATCH=%s\n' "$ST_MATCH"
+    printf 'WATCHER_ON=%s\n' "$ST_WATCHER_ON"
+}
+
+print_config() {
+    printf 'Configured modes (from %s):\n' "$APM"
+    printf '  AC      : profile=%s  %s %s\n' "$AC_PROFILE" "$SCHED" "$AC_ARGS"
+    printf '  Battery : profile=%s  %s %s\n' "$BAT_PROFILE" "$SCHED" "$BAT_ARGS"
+    printf '\nFiles:\n'
+    printf '  Script      : %s\n' "$APM"
+    printf '  Service     : %s\n' "${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user/$SERVICE"
+    printf '  Lock        : %s\n' "${XDG_RUNTIME_DIR:-/tmp}/ac-power-mode-$(id -u).lock"
+    printf '  AC state    : %s\n' "$AC"
+    printf '  Polkit rule : %s\n' "$POLKIT_RULE"
+    if [ -r "$LOADER_CONF" ]; then
+        printf '\nscx_loader lavd modes (%s):\n' "$LOADER_CONF"
+        awk '
+            /^\[scheds\.scx_lavd\]/ { f = 1; next }
+            /^\[/ { f = 0 }
+            f && /^(auto|gaming|lowlatency|powersave)_mode[[:space:]]*=/ { print "  " $0 }
+        ' "$LOADER_CONF"
+    fi
+}
+
+need_tty() {
+    if [ ! -t 0 ] || [ ! -t 1 ]; then
+        printf 'pwr: %s requires an interactive terminal\n' "$1" >&2
+        exit 2
+    fi
+}
+
+show_logs() {
+    _follow=0 _lines=30
+    for _a in "$@"; do
+        case "$_a" in
+            -f|--follow) _follow=1 ;;
+            *[!0-9]*|'') printf 'pwr: invalid log line count: %s\n' "$_a" >&2; exit 2 ;;
+            *) _lines=$_a ;;
+        esac
+    done
+    if [ "$_follow" -eq 1 ]; then
+        exec journalctl --user -u "$SERVICE" -n "$_lines" -f
+    fi
+    journalctl --user -u "$SERVICE" -n "$_lines" --no-pager
+}
+
+# Interactive terminal UI (curses). One screen: live status on top, actions
+# below, results inline; arrow keys or j/k + Enter, number shortcuts, q quits.
+tui() {
+    need_tty menu
+    if ! command -v python3 >/dev/null 2>&1; then
+        printf 'pwr: python3 is required for the TUI; use the CLI (pwr help)\n' >&2
+        exit 1
+    fi
+    TUI_PY=$(cat <<'PY'
+import curses
+import os
+import subprocess
+import sys
+import textwrap
+
+SELF = os.environ.get("PWR_SELF") or "pwr"
+ESC = 27
+C_OK = C_WARN = C_ERR = C_DIM = C_BOLD = C_CYAN = 0
+
+
+def run(args, timeout=90):
+    try:
+        p = subprocess.run(args, capture_output=True, text=True,
+                           timeout=timeout, stdin=subprocess.DEVNULL)
+        return p.returncode, ((p.stdout or "") + (p.stderr or "")).strip()
+    except subprocess.TimeoutExpired:
+        return 1, "timed out"
+    except Exception as exc:
+        return 1, str(exc)
+
+
+def load():
+    rc, out = run([SELF, "__data"], timeout=10)
+    data = {}
+    if rc == 0:
+        for line in out.splitlines():
+            if "=" in line:
+                k, v = line.split("=", 1)
+                data[k] = v
+    return data
+
+
+def init_colors():
+    global C_OK, C_WARN, C_ERR, C_DIM, C_BOLD, C_CYAN
+    C_BOLD = curses.A_BOLD
+    C_DIM = curses.A_DIM
+    if not curses.has_colors():
+        return
+    try:
+        curses.start_color()
+        try:
+            curses.use_default_colors()
+            bg = -1
+        except curses.error:
+            bg = curses.COLOR_BLACK
+        curses.init_pair(1, curses.COLOR_GREEN, bg)
+        curses.init_pair(2, curses.COLOR_YELLOW, bg)
+        curses.init_pair(3, curses.COLOR_CYAN, bg)
+        curses.init_pair(4, curses.COLOR_RED, bg)
+        C_OK = curses.color_pair(1)
+        C_WARN = curses.color_pair(2)
+        C_CYAN = curses.color_pair(3)
+        C_ERR = curses.color_pair(4)
+    except curses.error:
+        pass
+
+
+def clip(text, width):
+    if width <= 0:
+        return ""
+    if len(text) <= width:
+        return text
+    if width <= 3:
+        return text[:width]
+    return text[:width - 3] + "..."
+
+
+def put(scr, y, x, text, attr=0):
+    h, w = scr.getmaxyx()
+    if y < 0 or y >= h or x < 0 or x >= w:
+        return
+    limit = w - x - (1 if y == h - 1 else 0)
+    if limit <= 0:
+        return
+    text = text[:limit]
+    if not text:
+        return
+    try:
+        scr.addstr(y, x, text, attr)
+    except curses.error:
+        pass
+
+
+def items_for(d):
+    on = d.get("WATCHER_ON", "0") == "1"
+    return [
+        ("Apply AC mode now", "ac"),
+        ("Apply battery mode now", "battery"),
+        ("Apply auto mode (current power source)", "auto"),
+        ("Disable auto-switching (watcher on)" if on
+         else "Enable auto-switching (watcher off)", "toggle"),
+        ("Restart watcher", "restart"),
+        ("View logs (last 200 lines)", "logs"),
+        ("Show configuration", "config"),
+        ("Quit", "quit"),
+    ]
+
+
+def draw_main(scr, d, sel, msg, msg_attr):
+    scr.erase()
+    h, w = scr.getmaxyx()
+    if h < 20 or w < 60:
+        put(scr, max(0, h // 2 - 1), max(0, (w - 20) // 2), "Terminal too small", C_BOLD)
+        put(scr, h // 2, max(0, (w - 30) // 2), "Need at least 60x20 (now %dx%d)" % (w, h))
+        put(scr, h // 2 + 1, max(0, (w - 23) // 2), "Resize or press q to quit", C_DIM)
+        scr.refresh()
+        return
+
+    put(scr, 0, 1, "pwr", C_BOLD | C_CYAN)
+    put(scr, 0, 5, "- AC/battery auto mode", C_DIM)
+    put(scr, 1, 1, "-" * (w - 2), C_DIM)
+
+    y = 2
+    xval = 16
+
+    def row(label, value, marker="", marker_attr=0):
+        nonlocal y
+        put(scr, y, 2, label, C_DIM)
+        avail = w - xval - 1
+        if marker:
+            v = clip(value, max(0, avail - len(marker) - 2))
+            put(scr, y, xval, v, 0)
+            put(scr, y, xval + len(v) + 2, marker, marker_attr)
+        else:
+            put(scr, y, xval, clip(value, avail), 0)
+        y += 1
+
+    label = d.get("LABEL", "")
+    profile = d.get("PROFILE", "?")
+    sstate = d.get("SCHED_STATE", "?")
+    scmd = d.get("SCHED_CMD", "")
+    expected = d.get("EXPECTED", "")
+
+    if label:
+        if profile == d.get("EXP_PROFILE", ""):
+            pmark, pattr = "[ok]", C_OK
+        else:
+            pmark, pattr = "[DIFF]", C_WARN
+        if sstate == "enabled" and scmd == expected:
+            smark, sattr = "[ok]", C_OK
+        else:
+            smark, sattr = "[DIFF]", C_WARN
+    else:
+        pmark = smark = ""
+        pattr = sattr = 0
+
+    row("Power source", d.get("SRC", "unknown"))
+    row("Profile", profile, pmark, pattr)
+    row("EPP", d.get("EPP", "?"))
+    row("Scheduler", (sstate + " | " + scmd) if scmd else (sstate + " | not running"),
+        smark, sattr)
+
+    wact = d.get("WATCH_ACTIVE", "unknown")
+    wen = d.get("WATCH_ENABLED", "unknown")
+    put(scr, y, 2, "Watcher", C_DIM)
+    base = "%s | %s" % (wact, wen)
+    wnote = ""
+    if wact != "active":
+        wnote = " (auto-switching off)"
+    elif wen != "enabled":
+        wnote = " (not enabled at login)"
+    if wnote and xval + len(base) + len(wnote) < w:
+        put(scr, y, xval, base)
+        put(scr, y, xval + len(base), wnote, C_WARN)
+    else:
+        put(scr, y, xval, clip(base, w - xval - 1))
+    y += 1
+
+    match = d.get("MATCH", "unknown")
+    if match == "1":
+        verdict = "OK: state matches %s auto policy." % label
+        vattr = C_OK
+    elif match == "0":
+        verdict = "State does NOT match %s auto policy (manual override or failed apply)." % label
+        vattr = C_WARN
+    else:
+        verdict = "Cannot read AC state; auto policy not checked."
+        vattr = C_WARN
+    put(scr, y, 2, clip(verdict, w - 3), vattr)
+    y += 1
+
+    if h >= 23:
+        y += 1
+    put(scr, y, 2, "Actions", C_DIM | C_BOLD)
+    y += 1
+
+    items = items_for(d)
+    for i, (text, _action) in enumerate(items):
+        key = str(i + 1) if i < 7 else "q"
+        if i == sel:
+            line = clip("> %s  %s" % (key, text), w - 2).ljust(w - 2)
+            put(scr, y, 1, line, curses.A_REVERSE | C_BOLD)
+        else:
+            put(scr, y, 1, "  %s  " % key, C_CYAN | C_BOLD)
+            put(scr, y, 6, clip(text, w - 7), 0)
+        y += 1
+
+    put(scr, h - 2, 1, clip("arrows/jk: move  Enter: run  1-7: run  r: refresh  q: quit", w - 2), C_DIM)
+    if msg:
+        put(scr, h - 1, 1, clip(msg, w - 2), msg_attr)
+    scr.refresh()
+
+
+def pager(scr, title, text):
+    scr.timeout(-1)
+    top = 0
+    while True:
+        scr.erase()
+        h, w = scr.getmaxyx()
+        put(scr, 0, 1, clip(title, w - 2), C_BOLD | C_CYAN)
+        put(scr, 1, 1, "-" * (w - 2), C_DIM)
+        body_h = max(1, h - 4)
+        width = max(20, w - 4)
+        lines = []
+        for raw in (text.splitlines() or [""]):
+            wrapped = textwrap.wrap(raw, width=width,
+                                    replace_whitespace=False, drop_whitespace=False)
+            lines.extend(wrapped or [""])
+        max_top = max(0, len(lines) - body_h)
+        top = min(max(0, top), max_top)
+        for i in range(body_h):
+            idx = top + i
+            if idx >= len(lines):
+                break
+            put(scr, 2 + i, 2, lines[idx], 0)
+        put(scr, h - 2, 1, clip("arrows/jk: scroll  PgUp/PgDn: page  g/G: ends  q: back", w - 2), C_DIM)
+        pos = "%d/%d" % (min(len(lines), top + body_h), len(lines))
+        put(scr, h - 1, max(1, w - 1 - len(pos)), pos, C_DIM)
+        scr.refresh()
+        k = scr.getch()
+        if k in (ord('q'), ord('Q'), ESC, 10, 13, curses.KEY_ENTER):
+            break
+        elif k in (curses.KEY_UP, ord('k')):
+            top -= 1
+        elif k in (curses.KEY_DOWN, ord('j')):
+            top += 1
+        elif k == curses.KEY_PPAGE:
+            top -= body_h
+        elif k == curses.KEY_NPAGE:
+            top += body_h
+        elif k in (curses.KEY_HOME, ord('g')):
+            top = 0
+        elif k in (curses.KEY_END, ord('G')):
+            top = max_top
+    scr.timeout(1000)
+
+
+def main():
+    os.environ.setdefault("ESCDELAY", "25")
+    try:
+        scr = curses.initscr()
+    except Exception as exc:
+        sys.stderr.write("pwr: cannot start TUI: %s\n" % exc)
+        return 1
+    try:
+        curses.noecho()
+        curses.cbreak()
+        scr.keypad(True)
+        try:
+            curses.curs_set(0)
+        except curses.error:
+            pass
+        init_colors()
+        scr.timeout(1000)
+
+        sel = 0
+        msg = ""
+        msg_attr = 0
+        data = load()
+
+        while True:
+            items = items_for(data)
+            if sel >= len(items):
+                sel = len(items) - 1
+            draw_main(scr, data, sel, msg, msg_attr)
+            k = scr.getch()
+            if k == -1:
+                data = load()
+                continue
+            if k == curses.KEY_RESIZE:
+                continue
+            if k in (ord('q'), ord('Q')):
+                break
+            if k in (curses.KEY_UP, ord('k')):
+                sel = (sel - 1) % len(items)
+                continue
+            if k in (curses.KEY_DOWN, ord('j')):
+                sel = (sel + 1) % len(items)
+                continue
+            if k in (10, 13, curses.KEY_ENTER, ord(' ')):
+                action = items[sel][1]
+            elif ord('1') <= k <= ord('7'):
+                action = items[k - ord('1')][1]
+            elif k in (ord('r'), ord('R')):
+                data = load()
+                msg = "Refreshed."
+                msg_attr = C_DIM
+                continue
+            else:
+                continue
+
+            if action == "quit":
+                break
+            label = next(t for t, a in items if a == action)
+
+            if action in ("logs", "config"):
+                if action == "logs":
+                    _rc, out = run([SELF, "logs", "200"])
+                    title = "pwr - watcher logs (last 200 lines)"
+                else:
+                    _rc, out = run([SELF, "config"])
+                    title = "pwr - configuration"
+                pager(scr, title, out or "(no output)")
+                data = load()
+                continue
+
+            draw_main(scr, data, sel, "Working: %s..." % label, C_WARN)
+            scr.refresh()
+            if action == "ac":
+                rc, out = run([SELF, "ac"])
+            elif action == "battery":
+                rc, out = run([SELF, "battery"])
+            elif action == "auto":
+                rc, out = run([SELF, "auto"])
+            elif action == "toggle":
+                rc, out = run([SELF, "off" if data.get("WATCHER_ON") == "1" else "on"])
+            elif action == "restart":
+                rc, out = run([SELF, "restart"])
+            else:
+                rc, out = 1, "unknown action"
+
+            data = load()
+            lines = [line.strip() for line in out.splitlines() if line.strip()]
+            if rc == 0:
+                msg = lines[-1] if lines else "Done."
+                msg_attr = C_OK
+            else:
+                msg = "FAILED: " + (" | ".join(lines) if lines else "exit %d" % rc)
+                msg_attr = C_ERR
+    except KeyboardInterrupt:
+        pass
+    finally:
+        try:
+            curses.curs_set(1)
+        except curses.error:
+            pass
+        try:
+            curses.nocbreak()
+            curses.echo()
+            scr.keypad(False)
+            curses.endwin()
+        except curses.error:
+            pass
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+PY
+)
+    PWR_SELF="$SELF" python3 -c "$TUI_PY"
+}
+
+usage() {
+    cat <<'EOF'
+pwr — manage AC/battery auto mode (performance on AC, powersave on battery)
+
+Usage:
+  pwr [status]          Show current state and whether it matches the policy
+  pwr ac                Apply AC mode now
+  pwr battery | bat     Apply battery mode now
+  pwr auto              Apply the mode for the current power source
+  pwr on | off          Enable/disable automatic switching (watcher service)
+  pwr restart           Restart the watcher service
+  pwr logs [-f] [N]     Show recent watcher logs (default 30; -f to follow)
+  pwr config            Show configured modes and file locations
+  pwr menu              Interactive terminal UI
+  pwr help              Show this help
+  pwr version           Show version
+EOF
+}
+
+cmd=${1:-status}
+[ "$#" -gt 0 ] && shift
+
+case "$cmd" in
+    status)            print_status ;;
+    ac|battery)        exec "$APM" "$cmd" ;;
+    bat)               exec "$APM" battery ;;
+    auto)              exec "$APM" auto ;;
+    on)
+        _out=$(systemctl --user enable --now "$SERVICE" 2>&1) || { printf '%s\n' "$_out" >&2; exit 1; }
+        printf 'Auto-switching enabled (watcher active).\n'
+        ;;
+    off)
+        _out=$(systemctl --user disable --now "$SERVICE" 2>&1) || { printf '%s\n' "$_out" >&2; exit 1; }
+        printf 'Auto-switching disabled (watcher stopped; current mode kept).\n'
+        ;;
+    restart)
+        _out=$(systemctl --user restart "$SERVICE" 2>&1) || { printf '%s\n' "$_out" >&2; exit 1; }
+        printf 'Watcher restarted.\n'
+        ;;
+    logs)              show_logs "$@" ;;
+    config)            print_config ;;
+    menu|tui)          tui ;;
+    __data)            print_data ;;
+    help|-h|--help)    usage ;;
+    version|--version) printf 'pwr 1.0\n' ;;
+    *)
+        printf 'pwr: unknown command: %s\n\n' "$cmd" >&2
+        usage >&2
+        exit 2
+        ;;
+esac

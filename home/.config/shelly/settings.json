@@ -6,10 +6,10 @@
   "AurWarningConfirmed": true,
   "AtollAurEnabled": false,
   "AppImageUpgradeAllRecheck": false,
-  "AppImageEnabled": false,
-  "FlatPackEnabled": false,
+  "AppImageEnabled": true,
+  "FlatPackEnabled": true,
   "FirmwareEnabled": true,
-  "RecommendedEnabled": false,
+  "RecommendedEnabled": true,
   "ShellyIconsEnabled": true,
   "ShellySearchEnabled": false,
   "DefaultPageDropDown": "packages",
@@ -18,8 +18,8 @@
   "ThemeVariant": "follow_system",
   "UseSystemTitlebar": false,
   "RoundedWindowCorners": true,
-  "WindowLastWidth": 1900,
-  "WindowLastHeight": 1033,
+  "WindowLastWidth": 2238,
+  "WindowLastHeight": 1228,
   "PackageInstallView": "grid",
   "PackageManagementCascadeDelete": true,
   "PackageManagementRemoveConfigs": false,
@@ -49,5 +49,5 @@
   "UseWeeklySchedule": false,
   "TrayRunAsCron": true,
   "DaysOfWeek": [],
-  "Time": ""
+  "Time": "00:00"
 }

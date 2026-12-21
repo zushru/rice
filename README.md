@@ -20,31 +20,36 @@ Everything is stored as plain files under `home/`, mirroring `$HOME`.
 
 ## What's backed up
 
-- **Shell:** `.bashrc`, `.bash_profile`, `.bash_logout`, `.zshrc`, fish (`config.fish`, `rice.fish`, colours, variables)
-- **Terminal / CLI:** kitty (`kitty.conf`, current theme, generated theme), Konsole color scheme/profile, bat, btop, fastfetch (config, face art, theme), micro (settings, colourschemes, bindings), Neovim (`lua/matugen.lua`)
+- **Shell:** `.bashrc`, `.bash_profile`, `.bash_logout`, `.zshrc`, `.gitconfig`, fish (`config.fish`, `rice.fish`, colours, variables)
+- **Terminal / CLI:** kitty (`kitty.conf`, current theme, generated theme), tmux theme, Konsole color scheme/profile, bat, btop, fastfetch (config, face art, theme), micro (settings, colourschemes, bindings), Neovim (`lua/matugen.lua`)
 - **Editors:** Kate (config + external tools), micro, Neovim
-- **KDE Plasma:** `kdeglobals`, `kwinrc`, `kwinoutputconfig.json`, panels/applets (`plasma-org.kde.plasma.desktop-appletsrc`), shortcuts, powerdevil, ksplash, kscreenlocker, Dolphin/Kate/Ark/Gwenview configs, menus, user-dirs, mimeapps
+- **KDE Plasma:** `kdeglobals`, `kwinrc`, `kwinoutputconfig.json`, panels/applets (`plasma-org.kde.plasma.desktop-appletsrc`), shortcuts, powerdevil, ksplash, kscreenlocker, Dolphin/Kate/Ark/Gwenview/PartitionManager configs, Baloo file-info settings, activity favorites, System Monitor page, Dolphin places, menus, user-dirs, mimeapps
 - **Theme engine:** Noctalia settings (`~/.local/state/noctalia/settings.toml`, `kwin-active-window.js`), Umbriel compositor (`config.toml`, `noctalia.toml`), Luciole, custom `noctalia-cursor` recolouring scripts + base cursor theme
-- **GTK / Qt:** GTK 3 & 4 (settings, colours, window decorations, assets), Qt 5/6 colour schemes, Qt Project settings, xsettingsd, fontconfig, Papirus folders
+- **GTK / Qt:** GTK 3 & 4 (settings, colours, window decorations, assets), Qt 5/6 colour schemes, Qt Project settings, xsettingsd, fontconfig, Papirus folders, `~/.icons` cursor symlink
 - **Plasma theming:** look-and-feel (`Catppuccin-Mocha-Blue`), Aurorae decorations (`CatppuccinMocha-Classic`), colour schemes, Papirus cursor theme (`catppuccin-mocha-lavender-cursors`)
 - **Fonts:** `~/.local/share/fonts` (JetBrainsMono Nerd Font, Inter, Source Code Pro, Ubuntu)
 - **Wallpapers:** `~/Pictures/Wallpapers`
 - **Avatar:** `.face`
-- **Other configs:** OpenCode UI (`cli.json` + themes), Codex (`config.toml` only), Claude Server Commander (`config.json`)
+- **Local scripts & user services:** `~/.local/bin` scripts (`ac-power-mode.sh`, `pwr`, `plfix`), systemd user units (`~/.config/systemd/user`, e.g. `ac-power-mode.service`), autostart entries
+- **Other configs:** OpenCode UI (`cli.json` + themes), Codex (`config.toml` only), Claude Server Commander (`config.json`), GitHub CLI (`~/.config/gh/config.yml` only)
 
 ## Not backed up (on purpose)
 
 - `~/.config/opencode/service.json` and `~/.local/state/opencode/` — local opencode service password/token
+- `~/.config/gh/hosts.yml` — GitHub CLI OAuth tokens
 - `~/.config/kdeconnect/` — device TLS keys
+- `~/.config/antigravity/`, `~/.config/Antigravity/`, `~/.gemini/` — Antigravity/Gemini app data and credentials
+- `~/.config/libaccounts-glib/` — account database
+- `~/.local/share/org.localsend.localsend_app/` — LocalSend device private key and transfer history
 - Browser and app data/caches: `.config/Codex`, `.config/net.imput.helium`, `.config/heroic`, `.config/manicode`, `.config/obsidian`, `.config/libreoffice`, `.config/spotify`, `.config/faugus-launcher`, `.config/go`, `.config/Kitware`, `.config/Nexora`, `.cache`, `~/.local/share/opencode`
 - Shell history (`.bash_history`, fish history) and `.wget-hsts`
-- KDE runtime state (`~/.local/state/*` except the Noctalia settings above), session data, DConf binary DB
-- `~/.icons/catppuccin-mocha-lavender-cursors` symlink (the theme itself lives in `.local/share/icons`, which is backed up)
+- KDE runtime state (`~/.local/state/*` except the Noctalia settings above), KDE migration state (`kconf_updaterc`), session data, DConf binary DB
+- `~/.local/bin/gh` (41 MB binary) and the `pio`/`platformio` symlinks — reinstall them instead
 - Transient/generated files inside backed-up directories (`.uuid`, `*.bak*`, `icon-theme.cache`, micro `syntax/`/`backups/`/`buffers/`, GTK `bookmarks`, SQLite files) — filtered by `.rsync-excludes`
 
 Never put tokens, passwords or private keys in this repo — it is public.
 `.rsync-excludes` and `.gitignore` both refuse common credential filenames
-(`service.json`, `auth.json`, `credentials.json`, `*.pem`, `*.key`, …).
+(`service.json`, `auth.json`, `credentials.json`, `device-key.json`, `hosts.yml`, `*.pem`, `*.key`, …).
 
 ## Syncing (backup)
 
