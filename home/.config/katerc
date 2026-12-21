@@ -22,6 +22,8 @@ Word Wrap Marker=false
 [MainWindow]
 1920x1080 screen: Height=1035
 1920x1080 screen: Width=946
+2133x1200 screen: Height=1156
+2133x1200 screen: Width=1051
 
 [filetree]
 editShade=30,78,103

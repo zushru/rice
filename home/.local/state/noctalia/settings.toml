@@ -131,6 +131,10 @@ widget_order = [ "lockscreen-login-box@eDP-1" ]
         show_unlock_hint = true
         show_weather = true
 
+[nightlight]
+enabled = true
+force = true
+
 [osd]
 background_opacity = 0.8099999818950891
 
@@ -199,16 +203,17 @@ wallpaper_scheme = "m3-content"
 directory = "/home/zushru/Pictures/Wallpapers"
 favorite = []
 transition = [ "crt", "zoom" ]
+transition_duration = 2000
 transition_on_startup = true
 
     [wallpaper.default]
-    path = "/home/zushru/Pictures/Wallpapers/449708726_1796365266191417.jpg"
+    path = "/home/zushru/Pictures/Wallpapers/undefined - Imgur.jpg"
 
     [wallpaper.last]
-    path = "/home/zushru/Pictures/Wallpapers/449708726_1796365266191417.jpg"
+    path = "/home/zushru/Pictures/Wallpapers/undefined - Imgur.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/zushru/Pictures/Wallpapers/449708726_1796365266191417.jpg"
+    path = "/home/zushru/Pictures/Wallpapers/undefined - Imgur.jpg"
 
 [widget.active_window]
 enabled = false

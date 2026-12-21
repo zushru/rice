@@ -98,7 +98,6 @@ intel-media-driver
 intel-ucode
 iwd
 jfsutils
-kate
 kcalc
 kde-gtk-config
 kdeconnect
@@ -109,7 +108,6 @@ kdialog
 kinfocenter
 kio-admin
 kitty
-konsole
 kscreen
 kwallet-pam
 kwalletmanager
