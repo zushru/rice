@@ -21,7 +21,7 @@ padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
 [Xwayland]
-Scale=1.05
+Scale=0.85
 
 [org.kde.kdecoration2]
 BorderSize=Tiny

@@ -1,12 +1,17 @@
 [General]
 LastUsedVersion=210800
+SideBarPage=operations
 
 [MainWindow]
 MenuBar=Disabled
 
 [Recent Files]
 File1[$e]=$HOME/Pictures/Wallpapers/undefined - Imgur.jpg
+File2[$e]=$HOME/Pictures/Wallpapers/f238f270-31a1-4f0a-be83-039a3cfbc3ac-2x.png
 Name1[$e]=undefined - Imgur.jpg
+Name2[$e]=f238f270-31a1-4f0a-be83-039a3cfbc3ac-2x.png
 
 [SideBar]
-InformationSplitterSizes=0,0
+InformationSplitterSizes=210,245
+IsVisible ViewMode=true
+SideBarSplitterSizes=241,702

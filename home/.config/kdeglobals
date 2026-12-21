@@ -1,125 +1,125 @@
 [ColorEffects:Disabled]
 ChangeSelectionColor=
-Color=30, 30, 46
-ColorAmount=0.30000000000000004
-ColorEffect=2
-ContrastAmount=0.1
-ContrastEffect=0
+Color=0,0,0
+ColorAmount=0
+ColorEffect=0
+ContrastAmount=0.65
+ContrastEffect=1
 Enable=
-IntensityAmount=-1
-IntensityEffect=0
+IntensityAmount=0.1
+IntensityEffect=2
 
 [ColorEffects:Inactive]
-ChangeSelectionColor=false
-Color=30, 30, 46
-ColorAmount=0.5
-ColorEffect=3
-ContrastAmount=0
-ContrastEffect=0
-Enable=true
+ChangeSelectionColor=true
+Color=79,49,46
+ColorAmount=0.025
+ColorEffect=2
+ContrastAmount=0.1
+ContrastEffect=2
+Enable=false
 IntensityAmount=0
 IntensityEffect=0
 
 [Colors:Button]
-BackgroundAlternate=137, 180, 250
-BackgroundNormal=49, 50, 68
-DecorationFocus=137, 180, 250
-DecorationHover=69, 71, 90
-ForegroundActive=250, 179, 135
-ForegroundInactive=166, 173, 200
-ForegroundLink=137, 180, 250
-ForegroundNegative=243, 139, 168
-ForegroundNeutral=249, 226, 175
-ForegroundNormal=205, 214, 244
-ForegroundPositive=166, 227, 161
-ForegroundVisited=203, 166, 247
+BackgroundAlternate=25,10,7
+BackgroundNormal=44,25,22
+DecorationFocus=255,180,171
+DecorationHover=255,180,171
+ForegroundActive=255,180,171
+ForegroundInactive=232,188,183
+ForegroundLink=255,180,171
+ForegroundNegative=255,180,171
+ForegroundNeutral=255,184,104
+ForegroundNormal=254,218,214
+ForegroundPositive=255,184,104
+ForegroundVisited=255,180,171
 
 [Colors:Complementary]
-BackgroundAlternate=17, 17, 27
-BackgroundNormal=24, 24, 37
-DecorationFocus=137, 180, 250
-DecorationHover=69, 71, 90
-ForegroundActive=250, 179, 135
-ForegroundInactive=166, 173, 200
-ForegroundLink=137, 180, 250
-ForegroundNegative=243, 139, 168
-ForegroundNeutral=249, 226, 175
-ForegroundNormal=205, 214, 244
-ForegroundPositive=166, 227, 161
-ForegroundVisited=203, 166, 247
+BackgroundAlternate=25,10,7
+BackgroundNormal=0,0,0
+DecorationFocus=255,180,171
+DecorationHover=255,180,171
+ForegroundActive=255,180,171
+ForegroundInactive=232,188,183
+ForegroundLink=255,180,171
+ForegroundNegative=255,180,171
+ForegroundNeutral=255,184,104
+ForegroundNormal=255,252,255
+ForegroundPositive=255,184,104
+ForegroundVisited=255,180,171
 
 [Colors:Header]
-BackgroundAlternate=17, 17, 27
-BackgroundNormal=24, 24, 37
-DecorationFocus=137, 180, 250
-DecorationHover=69, 71, 90
-ForegroundActive=250, 179, 135
-ForegroundInactive=166, 173, 200
-ForegroundLink=137, 180, 250
-ForegroundNegative=243, 139, 168
-ForegroundNeutral=249, 226, 175
-ForegroundNormal=205, 214, 244
-ForegroundPositive=166, 227, 161
-ForegroundVisited=203, 166, 247
+BackgroundAlternate=0,0,0
+BackgroundNormal=32,14,12
+DecorationFocus=255,180,171
+DecorationHover=255,180,171
+ForegroundActive=255,180,171
+ForegroundInactive=232,188,183
+ForegroundLink=255,180,171
+ForegroundNegative=255,180,171
+ForegroundNeutral=255,184,104
+ForegroundNormal=254,218,214
+ForegroundPositive=255,184,104
+ForegroundVisited=255,180,171
 
 [Colors:Selection]
-BackgroundAlternate=137, 180, 250
-BackgroundNormal=137, 180, 250
-DecorationFocus=137, 180, 250
-DecorationHover=69, 71, 90
-ForegroundActive=17, 17, 27
-ForegroundInactive=17, 17, 27
-ForegroundLink=17, 17, 27
-ForegroundNegative=17, 17, 27
-ForegroundNeutral=17, 17, 27
-ForegroundNormal=17, 17, 27
-ForegroundPositive=17, 17, 27
-ForegroundVisited=17, 17, 27
+BackgroundAlternate=25,10,7
+BackgroundNormal=255,180,171
+DecorationFocus=255,180,171
+DecorationHover=255,180,171
+ForegroundActive=105,0,5
+ForegroundInactive=232,188,183
+ForegroundLink=255,180,171
+ForegroundNegative=255,180,171
+ForegroundNeutral=255,184,104
+ForegroundNormal=105,0,5
+ForegroundPositive=255,184,104
+ForegroundVisited=255,180,171
 
 [Colors:Tooltip]
-BackgroundAlternate=17, 17, 27
-BackgroundNormal=30, 30, 46
-DecorationFocus=137, 180, 250
-DecorationHover=69, 71, 90
-ForegroundActive=250, 179, 135
-ForegroundInactive=166, 173, 200
-ForegroundLink=137, 180, 250
-ForegroundNegative=243, 139, 168
-ForegroundNeutral=249, 226, 175
-ForegroundNormal=205, 214, 244
-ForegroundPositive=166, 227, 161
-ForegroundVisited=203, 166, 247
+BackgroundAlternate=0,0,0
+BackgroundNormal=32,14,12
+DecorationFocus=255,180,171
+DecorationHover=255,180,171
+ForegroundActive=255,180,171
+ForegroundInactive=232,188,183
+ForegroundLink=255,180,171
+ForegroundNegative=255,180,171
+ForegroundNeutral=255,184,104
+ForegroundNormal=254,218,214
+ForegroundPositive=255,184,104
+ForegroundVisited=255,180,171
 
 [Colors:View]
-BackgroundAlternate=24, 24, 37
-BackgroundNormal=30, 30, 46
-DecorationFocus=137, 180, 250
-DecorationHover=69, 71, 90
-ForegroundActive=250, 179, 135
-ForegroundInactive=166, 173, 200
-ForegroundLink=137, 180, 250
-ForegroundNegative=243, 139, 168
-ForegroundNeutral=249, 226, 175
-ForegroundNormal=205, 214, 244
-ForegroundPositive=166, 227, 161
-ForegroundVisited=203, 166, 247
+BackgroundAlternate=32,14,12
+BackgroundNormal=0,0,0
+DecorationFocus=255,180,171
+DecorationHover=255,180,171
+ForegroundActive=255,180,171
+ForegroundInactive=232,188,183
+ForegroundLink=255,180,171
+ForegroundNegative=255,180,171
+ForegroundNeutral=255,184,104
+ForegroundNormal=254,218,214
+ForegroundPositive=255,184,104
+ForegroundVisited=255,180,171
 
 [Colors:Window]
-BackgroundAlternate=17, 17, 27
-BackgroundNormal=24, 24, 37
-DecorationFocus=137, 180, 250
-DecorationHover=69, 71, 90
-ForegroundActive=250, 179, 135
-ForegroundInactive=166, 173, 200
-ForegroundLink=137, 180, 250
-ForegroundNegative=243, 139, 168
-ForegroundNeutral=249, 226, 175
-ForegroundNormal=205, 214, 244
-ForegroundPositive=166, 227, 161
-ForegroundVisited=203, 166, 247
+BackgroundAlternate=232,18,28
+BackgroundNormal=32,14,12
+DecorationFocus=255,180,171
+DecorationHover=255,180,171
+ForegroundActive=255,180,171
+ForegroundInactive=232,188,183
+ForegroundLink=255,180,171
+ForegroundNegative=255,180,171
+ForegroundNeutral=255,184,104
+ForegroundNormal=254,218,214
+ForegroundPositive=255,184,104
+ForegroundVisited=255,180,171
 
 [General]
-ColorScheme=CatppuccinMochaLavender
+ColorScheme=noctalia
 ColorSchemeHash=95f33292c51edba2a0cd57e513fb18d860872a21
 XftHintStyle=hintslight
 XftSubPixel=none
@@ -128,6 +128,7 @@ font=JetBrainsMono Nerd Font,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0
 menuFont=JetBrainsMono Nerd Font,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0
 smallestReadableFont=JetBrainsMono Nerd Font,8,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0
 toolBarFont=JetBrainsMono Nerd Font,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0
+Name=noctalia
 
 [Icons]
 Theme=Papirus-Dark
@@ -157,10 +158,24 @@ Speedbar Width=122
 View Style=DetailTree
 
 [WM]
-activeBackground=30,30,46
-activeBlend=205,214,244
+activeBackground=232,18,28
+activeBlend=255,252,255
 activeFont=JetBrainsMono Nerd Font,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0
-activeForeground=205,214,244
-inactiveBackground=17,17,27
-inactiveBlend=166,173,200
-inactiveForeground=166,173,200
+activeForeground=255,252,255
+inactiveBackground=0,0,0
+inactiveBlend=232,188,183
+inactiveForeground=232,188,183
+
+[Colors:Header][Inactive]
+BackgroundAlternate=32,14,12
+BackgroundNormal=0,0,0
+DecorationFocus=255,180,171
+DecorationHover=255,180,171
+ForegroundActive=255,180,171
+ForegroundInactive=232,188,183
+ForegroundLink=255,180,171
+ForegroundNegative=255,180,171
+ForegroundNeutral=255,184,104
+ForegroundNormal=254,218,214
+ForegroundPositive=255,184,104
+ForegroundVisited=255,180,171

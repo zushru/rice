@@ -19,7 +19,7 @@ QT_QPA_PLATFORM = "wayland"
 [output.eDP-1]
 mode = "highest_refresh"
 position = [0, 0]
-scale = 1
+scale = 0.85
 min_workspaces = 1
 
 # ── Appearance ────────────────────────────────────────────────────────────────
@@ -65,9 +65,13 @@ numlock_toggle = true
 theme = "catppuccin-mocha-lavender-cursors"	
 size = 22
 
+[input.touchpad]
+sensitivity = 0.25
+
 # ── Layout ────────────────────────────────────────────────────────────────────
 
 [layout]
+mode = "scrolling"
 extent_presets = [0.333, 0.5, 0.667]
 
 [layout.scrolling]
@@ -96,7 +100,7 @@ center_underfull_strip = false
 "Alt+Shift+W" = { action = "spawn noctalia msg panel-toggle ishan0121/wallpaper-deck:picker" }
 "Alt+Shift+S" = { action = "spawn noctalia msg screenshot-region" }
 "Alt+Shift+A" = { action = "spawn noctalia msg screenshot-fullscreen" }
-"Alt+S" = { action = "spawn noctalia msg settings-toggle" }
+"Mod+S" = { action = "spawn noctalia msg settings-toggle" }
 "Alt+A" = { action = "spawn noctalia msg panel-toggle control-center" }
 
 # Screen Toolkit
@@ -126,6 +130,7 @@ center_underfull_strip = false
 "Mod+Alt+Down" = "window-move-down"
 "Mod+Alt+Up" = "window-move-up"
 "Mod+Alt+Right" = "column-move-right"
+"Mod+D" = "workspace-set-layout toggle scrolling dwindle"
 "Mod+R" = "window-cycle-primary-extent"
 "Mod+Shift+R" = "window-cycle-primary-extent-back"
 "Mod+Minus" = "window-modify-primary-extent -0.02"
@@ -236,6 +241,10 @@ focus_on_activate = false
 # Maximized apps
 [[window_rule]]
 match.app_id = "photopea"
+default_maximize = true
+
+[[window_rule]]
+match.app_id = "helium"
 default_maximize = true
 
 [[window_rule]]

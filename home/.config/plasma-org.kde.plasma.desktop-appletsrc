@@ -7,6 +7,7 @@ RightButton;NoModifier=org.kde.contextmenu
 
 [Containments][26]
 ItemGeometries-1829x1029=
+ItemGeometries-2259x1271=
 ItemGeometriesHorizontal=
 activityId=741f7de8-33b9-43fe-9dcf-1b0e01fb3b96
 formfactor=0
@@ -35,7 +36,7 @@ immutability=1
 plugin=org.kde.plasma.kickoff
 
 [Containments][57][Applets][58][Configuration]
-popupHeight=509
+popupHeight=508
 popupWidth=685
 
 [Containments][57][Applets][58][Configuration][General]
@@ -157,5 +158,5 @@ plugin=org.kde.plasma.showdesktop
 AppletOrder=58;59;60;61;75;76
 
 [ScreenMapping]
-itemsOnDisabledScreens=
-screenMapping=
+itemsOnDisabledScreens=0,741f7de8-33b9-43fe-9dcf-1b0e01fb3b96,1,desktop:/chrome-agimnkijcaahngcdmfeangaknmldooml-Default.desktop
+screenMapping=desktop:/chrome-agimnkijcaahngcdmfeangaknmldooml-Default.desktop,0,741f7de8-33b9-43fe-9dcf-1b0e01fb3b96

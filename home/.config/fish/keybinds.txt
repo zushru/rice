@@ -16,7 +16,7 @@ Editing
   Alt+S .................. prepend sudo
 History & Suggestions
   Ctrl+R ................. history pager (search)
-  Ctrl+P / Ctrl+N ........ previous / next entry
+  Ctrl+-  / Ctrl+N ........ previous / next entry
   Alt+Up / Alt+Down ...... search history by current token
   Alt+. .................. same, insert matching token
   Right / End ............ accept autosuggestion

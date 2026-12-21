@@ -2,23 +2,30 @@ config_version = 20
 
 [accessibility]
 font_scale = 0.9500000067055225
+ui_scale = 1.1000000089406967
 
 [audio]
 enable_overdrive = true
 
-[bar.default]
-background_opacity = 0.7499999832361937
-capsule_fill = "surface_container_high"
-capsule_foreground = "primary"
-center = [ "cat_2", "clock" ]
-end = [ "media", "audio_visualizer", "network_rx", "notifications", "bluetooth", "battery", "session" ]
-font_scale = 0.9699999857693911
-layer = "auto"
-padding = 10
-scale = 0.9000000059604645
-start = [ "workspaces", "cat" ]
-thickness = 27
-widget_spacing = 5
+[bar]
+order = [ "default" ]
+
+    [bar.default]
+    background_opacity = 0.6499999854713678
+    capsule_fill = "surface_container_high"
+    capsule_foreground = "primary"
+    center = [ "cat", "clock" ]
+    end = [ "media", "audio_visualizer", "network_rx", "notifications", "bluetooth", "battery", "session" ]
+    font_scale = 0.9699999857693911
+    layer = "auto"
+    margin_edge = 2
+    margin_ends = 75
+    padding = 4
+    radius = 5
+    scale = 0.9000000059604645
+    start = [ "workspaces", "privacy" ]
+    thickness = 20
+    widget_spacing = 5
 
 [battery]
 warning_threshold = 40
@@ -41,33 +48,28 @@ widget_order = [ "desktop-widget-0000000000000001" ]
     visible = true
 
     [desktop_widgets.widget.desktop-widget-0000000000000001]
-    box_height = 400.0
-    box_width = 416.0
-    cx = 1680.0
-    cy = 244.0
+    box_height = 88.0
+    box_width = 1920.0
+    cx = 1129.0
+    cy = 1213.5555419921875
     output = "eDP-1"
-    placement_height = 1080.0
-    placement_width = 1920.0
+    placement_height = 1270.0
+    placement_width = 2258.0
     rotation = 0.0
-    type = "fancy_audio_visualizer"
+    type = "audio_visualizer"
 
         [desktop_widgets.widget.desktop-widget-0000000000000001.settings]
         background = false
-        background_color = "surface"
-        background_opacity = 0.8
-        background_padding = 10
-        background_radius = 12
-        bar_width = 0.30000000000000004
-        bloom_intensity = 0.4
-        fade_when_idle = true
-        inner_diameter = 0.45
-        primary_color = "primary"
-        ring_opacity = 0.4
-        rotation_speed = 0.5
-        secondary_color = "secondary"
-        sensitivity = 1.7000000000000002
-        visualization_mode = "bars_rings"
-        wave_thickness = 1.0
+        background_opacity = 0.14
+        background_radius = 27
+        bands = 72
+        centered = false
+        color_1 = "primary"
+        color_2 = "primary_container"
+        mirrored = true
+        reversed = false
+        show_wave = false
+        show_when_idle = false
 
 [dock]
 auto_hide = true
@@ -103,11 +105,11 @@ widget_order = [ "lockscreen-login-box@eDP-1" ]
     [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
     box_height = 196.0
     box_width = 810.0
-    cx = 960.0000610351562
-    cy = 834.2999877929688
+    cx = 1129.0001220703125
+    cy = 981.0750122070312
     output = "eDP-1"
-    placement_height = 1080.0
-    placement_width = 1920.0
+    placement_height = 1270.0
+    placement_width = 2258.0
     rotation = 0.0
     type = "login_box"
 
@@ -129,6 +131,9 @@ widget_order = [ "lockscreen-login-box@eDP-1" ]
         show_unlock_hint = true
         show_weather = true
 
+[osd]
+background_opacity = 0.8099999818950891
+
 [plugin_settings."alexander/screen-toolkit"]
 upload-provider = "pomf"
 
@@ -140,14 +145,16 @@ default_sort_mode = "colour"
 extra_wallpaper_dir = "/home/zushru/Pictures/Wallpapers"
 
 [plugins]
-enabled = [ "dotnetrob/cat", "noctalia/notes", "ishan0121/wallpaper-deck", "alexander/screen-toolkit", "noctalia/bongocat" ]
+enabled = [ "dotnetrob/cat", "noctalia/notes", "ishan0121/wallpaper-deck", "alexander/screen-toolkit" ]
 
 [shell]
+app_icon_source = "window"
 corner_radius_scale = 0.5000000074505806
 font_family = "JetBrainsMono Nerd Font"
 password_style = "random"
 polkit_agent = true
 screen_time_enabled = true
+settings_window_translucent = true
 umbriel_audio_provider_enabled = true
 umbriel_overview_close_on_launch_enabled = true
 umbriel_overview_type_to_launch_enabled = true
@@ -162,7 +169,7 @@ umbriel_overview_type_to_launch_enabled = true
 
     [shell.panel]
     control_center_placement = "floating"
-    control_center_position = "center"
+    open_near_click_control_center = true
     session_placement = "floating"
     session_position = "center"
     transparency_mode = "glass"
@@ -171,7 +178,11 @@ umbriel_overview_type_to_launch_enabled = true
     wallpaper_show_names = false
 
     [shell.screen_corners]
-    size = 1
+    enabled = true
+    size = 10
+
+    [shell.shadow]
+    alpha = 0.8199999816715717
 
 [theme]
 builtin = "Catppuccin"
@@ -181,11 +192,14 @@ source = "wallpaper"
 wallpaper_scheme = "m3-content"
 
     [theme.templates]
-    builtin_ids = [ "kitty", "luciole", "qt", "umbriel" ]
+    builtin_ids = [ "kcolorscheme", "kitty", "luciole", "qt", "umbriel" ]
     community_ids = [ "opencode", "chromium-based", "libreoffice", "micro", "neovim", "fastfetch" ]
 
 [wallpaper]
 directory = "/home/zushru/Pictures/Wallpapers"
+favorite = []
+transition = [ "crt", "zoom" ]
+transition_on_startup = true
 
     [wallpaper.default]
     path = "/home/zushru/Pictures/Wallpapers/1.jpg"
@@ -196,9 +210,6 @@ directory = "/home/zushru/Pictures/Wallpapers"
     [wallpaper.monitors.eDP-1]
     path = "/home/zushru/Pictures/Wallpapers/1.jpg"
 
-    [[wallpaper.favorite]]
-    path = "/home/zushru/Pictures/Wallpapers/deep-forest-with-wooden-stairs.png"
-
 [widget.active_window]
 enabled = false
 
@@ -207,17 +218,10 @@ mirrored = false
 width = 60
 
 [widget.cat]
-cat_size = 35
+cat_size = 25
 run_threshold = 30
-show_cpu_percent = true
 type = "dotnetrob/cat:cat"
 walk_threshold = 10
-
-[widget.cat_2]
-audio_spectrum = true
-scale = 1.1500000000000001
-tappy_mode = true
-type = "noctalia/bongocat:cat"
 
 [widget.media]
 artist_first = true

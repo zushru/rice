@@ -46,6 +46,7 @@ cachyos-wallpapers
 cachyos-zsh-config
 cantarell-fonts
 char-white
+chatgpt-bin
 chwd
 cpupower
 cryptsetup
@@ -182,6 +183,7 @@ realtime-privileges
 rebuild-detector
 reflector
 ripgrep
+rofi
 rsync
 s-nail
 sbctl
