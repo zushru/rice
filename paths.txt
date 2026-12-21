@@ -47,8 +47,6 @@
 .config/kglobalshortcutsrc
 .config/kiorc
 .config/kmenueditrc
-.config/konsolerc
-.config/konsolesshconfig
 .config/partitionmanagerrc
 .config/kscreenlockerrc
 .config/ksplashrc
@@ -83,16 +81,9 @@
 .config/fastfetch
 .config/micro
 .config/nvim
-.local/share/konsole
 
 # ── Local scripts ────────────────────────────────────────────────────────────
 .local/bin
-
-# ── Text editors ─────────────────────────────────────────────────────────────
-.config/kate
-.config/katerc
-.config/katevirc
-.config/kate-externaltoolspluginrc
 
 # ── Other apps ───────────────────────────────────────────────────────────────
 .config/opencode

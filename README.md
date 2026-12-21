@@ -24,10 +24,9 @@ and pushes. `./restore.sh` puts them back on a new install.
 The full list is in `paths.txt`. Roughly:
 
 - Shell and git: bash, zsh, fish, `.gitconfig`
-- Terminal/CLI: kitty, tmux theme, Konsole, bat, btop, fastfetch, micro, Neovim
-- Editors: Kate (including external tools), micro, Neovim
+- Terminal/CLI: kitty, tmux theme, bat, btop, fastfetch, micro, Neovim
 - KDE: the main Plasma/KWin rc files, panel and applet layout, shortcuts,
-  power settings, splash and lock screen, Dolphin/Kate/Ark/Gwenview and
+  power settings, splash and lock screen, Dolphin/Ark/Gwenview and
   PartitionManager configs, Baloo file info, activity favorites, System
   Monitor page, Dolphin places, menus, mimeapps and user dirs
 - Theming: Noctalia settings and the KWin active-window script, Umbriel,
