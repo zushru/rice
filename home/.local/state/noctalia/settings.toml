@@ -22,9 +22,9 @@ order = [ "default" ]
     margin_ends = 75
     padding = 4
     radius = 5
-    scale = 0.7500000037252903
+    scale = 0.9000000059604645
     start = [ "workspaces", "privacy" ]
-    thickness = 17
+    thickness = 22
     widget_spacing = 5
 
 [battery]

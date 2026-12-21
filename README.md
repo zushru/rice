@@ -94,6 +94,10 @@ git config --global credential.helper store   # then push once and enter a PAT
 git remote set-url origin git@github.com:zushru/rice.git
 ```
 
+`~/.config/gh/hosts.yml` and the `gh` binary itself are not backed up. On a
+fresh install, install `gh` (or place it at `~/.local/bin/gh`, which the
+backed-up `.gitconfig` references) and run `gh auth login`.
+
 ## Restoring
 
 ```bash
