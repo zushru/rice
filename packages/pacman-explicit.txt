@@ -47,8 +47,8 @@ cachyos-wallpapers
 cachyos-zsh-config
 cantarell-fonts
 char-white
-chatgpt-bin
 chwd
+cmatrix
 cpupower
 cryptsetup
 device-mapper

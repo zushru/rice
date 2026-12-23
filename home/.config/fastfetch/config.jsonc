@@ -2,31 +2,34 @@
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
   "logo": {
     "type": "kitty-direct",
-    "source": "~/.config/fastfetch/face.png",
+    "source": "~/.config/fastfetch/logo.png",
     "width": 24,
     "height": 10,
     "padding": {
-      "top": 1,
-      "left": 2,
-      "right": 3
+      "top": 2,
+      "left": 3,
+      "right": 5
     },
     "color": {
-      "1": "#63c6ff",
-      "2": "#63c6f7"
+      "1": "#63a6a6",
+      "2": "#639999"
     }
   },
   "display": {
     "separator": "  ",
     "color": {
-      "keys": "#adc6ff",
-      "title": "#b1c6f7"
+      "keys": "#a6a6a6",
+      "title": "#999999"
     },
     "percent": {
       "color": {
-        "green": "#f4aeff",
-        "yellow": "#adc6ff",
-        "red": "#ffb4ab"
+        "green": "#999999",
+        "yellow": "#bfbfbf",
+        "red": "#fd4663"
       }
+    },
+    "key": {
+      "width": 20
     }
   },
   "modules": [
@@ -46,12 +49,14 @@
       "key": " window manager"
     },
     {
-      "type": "shell",
-      "key": " shell"
+      "type": "cpu",
+      "key": "󰻠 cpu",
+      "format": "{name}"
     },
     {
-      "type": "terminal",
-      "key": " terminal"
+      "type": "gpu",
+      "key": "󰢮 gpu",
+      "format": "{name}"
     },
     {
       "type": "memory",

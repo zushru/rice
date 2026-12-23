@@ -19,7 +19,7 @@ QT_QPA_PLATFORM = "wayland"
 [output.eDP-1]
 mode = "highest_refresh"
 position = [0, 0]
-scale = 0.9
+scale = 1
 min_workspaces = 1
 
 # ── Appearance ────────────────────────────────────────────────────────────────
@@ -39,7 +39,8 @@ font = "JetBrainsMono Nerd Font 10"
 radius = 3
 passes = 2
 optimized = true
-
+saturation = 1.15
+brightness = 1.05
 # ── Overview ──────────────────────────────────────────────────────────────────
 
 [overview]
@@ -66,7 +67,7 @@ theme = "catppuccin-mocha-lavender-cursors"
 size = 22
 
 [input.touchpad]
-sensitivity = 0.25
+sensitivity = 0.3
 
 # ── Layout ────────────────────────────────────────────────────────────────────
 
@@ -79,100 +80,110 @@ default_extent_fraction = 0.5
 center_underfull_strip = false
 
 # ── Keybinds ──────────────────────────────────────────────────────────────────
+# Mod = go, Mod+Shift = carry, Mod+Ctrl = resize. Alt belongs to apps.
 
 [keybinds]
 
-# Launchers & applications
-"Mod" = "spawn noctalia msg panel-toggle launcher"
-"Mod+Return" = { action = "spawn kitty", repeat = false }
-"Alt+Shift+Tab" = "spawn noctalia msg bar-toggle"
-"Mod+B" = { action = "spawn helium-browser --password-store=basic" }
-"Mod+P" = "spawn helium-browser  --password-store=basic --incognito"
-"Mod+E" = { action = "spawn luciole" }
-"Mod+Shift+J" = { action = "spawn kitty -e btop", repeat = false }
-"Mod+Apostrophe" = { action = "spawn kcalc", repeat = false }
-"Mod+C" = { action = "spawn kitty micro ~/.config/umbriel/config.toml" }
-"Alt+H" = { action = "spawn kitty micro ~/.config/fish/keybinds.txt"}
+# Go
+"Mod+H" = "window-focus-left"
+"Mod+J" = "window-focus-or-workspace-down"
+"Mod+K" = "window-focus-or-workspace-up"
+"Mod+L" = "window-focus-right"
+"Mod+U" = "column-focus-first"
+"Mod+I" = "column-focus-last"
+"Mod+Tab" = "workspace-focus-last"
+"Alt+Tab" = "window-focus-last"
+"Mod+Shift+Tab" = { action = "window-focus-switch-floating", repeat = false }
 
-# Noctalia panels
-"Mod+V" = { action = "spawn noctalia msg panel-toggle clipboard" }
-"Mod+Backspace" = { action = "spawn noctalia msg panel-toggle session" }
-"Alt+Shift+W" = { action = "spawn noctalia msg panel-toggle ishan0121/wallpaper-deck:picker" }
-"Alt+Shift+S" = { action = "spawn noctalia msg screenshot-region" }
-"Alt+Shift+A" = { action = "spawn noctalia msg screenshot-fullscreen" }
-"Mod+S" = { action = "spawn noctalia msg settings-toggle" }
-"Alt+A" = { action = "spawn noctalia msg panel-toggle control-center" }
+# Carry
+"Mod+Shift+H" = "column-move-left"
+"Mod+Shift+J" = "window-move-or-workspace-down"
+"Mod+Shift+K" = "window-move-or-workspace-up"
+"Mod+Shift+L" = "column-move-right"
+"Mod+Shift+U" = "column-move-to-first"
+"Mod+Shift+I" = "column-move-to-last"
 
-# Screen Toolkit
-"Mod+Shift+P" = { action = "spawn noctalia msg panel-toggle alexander/screen-toolkit:panel", repeat = false }
-"Mod+Shift+L" = { action = "spawn noctalia msg plugin alexander/screen-toolkit:service all lens", repeat = false }
-"Mod+Shift+O" = { action = "spawn noctalia msg plugin alexander/screen-toolkit:service all ocr", repeat = false }
-
-# Window management
-"Alt+Q" = { action = "window-close", repeat = false }
-"Alt+P" = { action = "window-close", repeat = false }
-"Alt+Tab" = { action = "window-focus-next" }
-"Mod+Left" = "window-focus-left"
-"Mod+Down" = "window-focus-down"
-"Mod+Up" = "window-focus-up"
-"Mod+Right" = "window-focus-right"
-"Mod+Ctrl+H" = "window-focus-left"
-"Mod+Ctrl+J" = "window-focus-down"
-"Mod+Ctrl+K" = "window-focus-up"
-"Mod+Ctrl+L" = "window-focus-right"
-"Mod+Comma" = { action = "window-toggle-floating", repeat = false }
-"Mod+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
-"Alt+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
-"Alt+F" = { action = "window-toggle-maximize", repeat = false }
-
-# Column & extent adjustment
-"Mod+Alt+Left" = "column-move-left"
-"Mod+Alt+Down" = "window-move-down"
-"Mod+Alt+Up" = "window-move-up"
-"Mod+Alt+Right" = "column-move-right"
-"Mod+Shift+W" = "workspace-set-layout toggle scrolling dwindle"
+# Resize
+"Mod+Ctrl+H" = "window-modify-primary-extent -0.05"
+"Mod+Ctrl+L" = "window-modify-primary-extent +0.05"
+"Mod+Ctrl+J" = "window-modify-secondary-extent +0.05"
+"Mod+Ctrl+K" = "window-modify-secondary-extent -0.05"
 "Mod+R" = "window-cycle-primary-extent"
 "Mod+Shift+R" = "window-cycle-primary-extent-back"
-"Mod+Minus" = "window-modify-primary-extent -0.02"
-"Mod+Equal" = "window-modify-primary-extent +0.02"
-"Mod+Ctrl+Minus" = "window-modify-secondary-extent -0.02"
-"Mod+Ctrl+Equal" = "window-modify-secondary-extent +0.02"
-"Mod+BracketLeft" = "window-consume-left"
-"Mod+BracketRight" = "window-consume-right"
-"Mod+Ctrl+BracketLeft" = "window-consume-from-left"
-"Mod+Ctrl+BracketRight" = "window-consume-from-right"
+
+# Shape
+"Mod+BracketLeft" = "window-consume-or-expel-left"
+"Mod+BracketRight" = "window-consume-or-expel-right"
+"Mod+Q" = { action = "window-close", repeat = false }
+"Mod+F" = { action = "window-toggle-maximize", repeat = false }
+"Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
+"Mod+T" = { action = "column-toggle-tabbed", repeat = false }
+"Mod+Z" = { action = "column-center", repeat = false }
+"Mod+Shift+V" = { action = "window-toggle-floating", repeat = false }
+"Mod+W" = { action = "overview-toggle", repeat = false }
+"Mod+Shift+D" = { action = "workspace-set-layout toggle scrolling dwindle", repeat = false }
+
+# Workspaces
+"Mod+1" = "workspace-switch --index 1"
+"Mod+Shift+1" = "window-move-to-workspace --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+Shift+2" = "window-move-to-workspace --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+Shift+3" = "window-move-to-workspace --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+Shift+4" = "window-move-to-workspace --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+Shift+5" = "window-move-to-workspace --index 5"
+"Mod+6" = "workspace-switch --index 6"
+"Mod+Shift+6" = "window-move-to-workspace --index 6"
+"Mod+7" = "workspace-switch --index 7"
+"Mod+Shift+7" = "window-move-to-workspace --index 7"
+"Mod+8" = "workspace-switch --index 8"
+"Mod+Shift+8" = "window-move-to-workspace --index 8"
+"Mod+9" = "workspace-switch --index 9"
+"Mod+Shift+9" = "window-move-to-workspace --index 9"
 
 # Scratchpad
 "Mod+Space" = "scratchpad-toggle terminal"
 "Mod+Shift+Space" = { action = "window-move-to-scratchpad terminal", repeat = false }
 "Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad terminal", repeat = false }
 
-# Workspaces & overview
-"Mod+W" = { action = "overview-toggle", repeat = false }
+# Apps
+"Mod" = "spawn noctalia msg panel-toggle launcher"
+"Mod+Return" = { action = "spawn kitty", repeat = false }
+"Mod+B" = { action = "spawn helium-browser --password-store=basic", repeat = false }
+"Mod+Shift+B" = { action = "spawn helium-browser --password-store=basic --incognito", repeat = false }
+"Mod+E" = { action = "spawn luciole", repeat = false }
+"Mod+D" = { action = "spawn obsidian", repeat = false }
+"Mod+C" = { action = "spawn kitty micro ~/.config/umbriel/config.toml", repeat = false }
+"Mod+Shift+Escape" = { action = "spawn kitty -e btop", repeat = false }
+"Mod+Apostrophe" = { action = "spawn kcalc", repeat = false }
+"Mod+Slash" = { action = "cheatsheet-toggle", repeat = false }
+"Mod+Shift+Slash" = { action = "spawn kitty micro ~/.config/fish/keybinds.txt", repeat = false }
+
+# Shell
+"Mod+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
+"Mod+A" = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
+"Mod+S" = { action = "spawn noctalia msg settings-toggle", repeat = false }
+"Mod+Backspace" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
+"Mod+Shift+S" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Mod+Ctrl+S" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+"Mod+Shift+W" = { action = "spawn noctalia msg panel-toggle ishan0121/wallpaper-deck:picker", repeat = false }
+"Mod+Shift+Z" = { action = "spawn noctalia msg bar-toggle", repeat = false }
+"Mod+Shift+P" = { action = "spawn noctalia msg panel-toggle alexander/screen-toolkit:panel", repeat = false }
+"Mod+Shift+G" = { action = "spawn noctalia msg plugin alexander/screen-toolkit:service all lens", repeat = false }
+"Mod+Shift+O" = { action = "spawn noctalia msg plugin alexander/screen-toolkit:service all ocr", repeat = false }
+
+# Session
+"Mod+Escape" = { action = "spawn loginctl lock-session", repeat = false }
+"Mod+Ctrl+Shift+Escape" = { action = "session-quit", repeat = false }
+
+# Mouse
 "Mod+WheelUp" = "window-focus-left"
 "Mod+WheelDown" = "window-focus-right"
 "Mod+Alt+WheelUp" = "column-move-left"
-"Mod+alt+WheelDown" = "column-move-right"
-"Mod+1" = "workspace-switch --index 1"
-"Mod+2" = "workspace-switch --index 2"
-"Mod+3" = "workspace-switch --index 3"
-"Mod+4" = "workspace-switch --index 4"
-"Mod+5" = "workspace-switch --index 5"
-"Mod+6" = "workspace-switch --index 6"
-"Mod+7" = "workspace-switch --index 7"
-"Mod+Shift+1" = "window-move-to-workspace --index 1"
-"Mod+Shift+2" = "window-move-to-workspace --index 2"
-"Mod+Shift+3" = "window-move-to-workspace --index 3"
-"Mod+Shift+4" = "window-move-to-workspace --index 4"
-"Mod+Shift+5" = "window-move-to-workspace --index 5"
-"Mod+Shift+6" = "window-move-to-workspace --index 6"
-"Mod+Shift+7" = "window-move-to-workspace --index 7"
-"Mod+N" = "workspace-next"
-"Mod+Shift+N" = "window-move-to-workspace-next"
-
-# Session
-"Mod+L" = { action = "spawn loginctl lock-session", repeat = false }
-"Mod+Escape" = { action = "session-quit" }
+"Mod+Alt+WheelDown" = "column-move-right"
 
 # Media & brightness
 "XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
@@ -193,8 +204,8 @@ blur = true
 # Noctalia shell
 [[window_rule]]
 match.app_id = "^dev.noctalia.Noctalia$"
-default_floating = false
-default_maximize = true
+default_floating = true
+default_maximize = false
 
 # Share picker
 [[window_rule]]

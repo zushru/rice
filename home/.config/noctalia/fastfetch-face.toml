@@ -1,0 +1,4 @@
+[theme.templates.user.fastfetch_face]
+input_path = "/home/zushru/.config/fastfetch/palette.tmpl"
+output_path = "/home/zushru/.config/fastfetch/themes/face.palette"
+post_hook = "python3 -S '/home/zushru/.config/fastfetch/sync_logo.py'"

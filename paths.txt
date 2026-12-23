@@ -43,6 +43,7 @@
 .config/kcminputrc
 .config/kded5rc
 .config/kdeglobals
+.config/kdenliverc
 .config/kfontinstuirc
 .config/kglobalshortcutsrc
 .config/kiorc

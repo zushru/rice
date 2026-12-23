@@ -11,7 +11,7 @@ enable_overdrive = true
 order = [ "default" ]
 
     [bar.default]
-    background_opacity = 0.6499999854713678
+    background_opacity = 0.7499999832361937
     capsule_fill = "surface_container_high"
     capsule_foreground = "primary"
     center = [ "cat", "clock" ]
@@ -24,7 +24,7 @@ order = [ "default" ]
     radius = 5
     scale = 0.9000000059604645
     start = [ "workspaces", "privacy" ]
-    thickness = 22
+    thickness = 20
     widget_spacing = 5
 
 [battery]
@@ -50,11 +50,11 @@ widget_order = [ "desktop-widget-0000000000000001" ]
     [desktop_widgets.widget.desktop-widget-0000000000000001]
     box_height = 88.0
     box_width = 2256.0
-    cx = 1066.9722900390625
-    cy = 1159.842529296875
+    cx = 992.0001220703125
+    cy = 1040.0
     output = "eDP-1"
-    placement_height = 1200.0
-    placement_width = 2133.0
+    placement_height = 1080.0
+    placement_width = 1920.0
     rotation = 0.0
     type = "audio_visualizer"
 
@@ -105,11 +105,11 @@ widget_order = [ "lockscreen-login-box@eDP-1" ]
     [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
     box_height = 196.0
     box_width = 810.0
-    cx = 1066.500244140625
-    cy = 927.0001220703125
+    cx = 960.0003051757812
+    cy = 834.3001708984375
     output = "eDP-1"
-    placement_height = 1200.0
-    placement_width = 2133.0
+    placement_height = 1080.0
+    placement_width = 1920.0
     rotation = 0.0
     type = "login_box"
 
@@ -133,7 +133,7 @@ widget_order = [ "lockscreen-login-box@eDP-1" ]
 
 [nightlight]
 enabled = true
-force = true
+temperature_night = 3900
 
 [osd]
 background_opacity = 0.8099999818950891
@@ -193,11 +193,22 @@ builtin = "Catppuccin"
 community_palette = "Cattppuccin Abyssal"
 pure_black_dark = true
 source = "wallpaper"
-wallpaper_scheme = "m3-content"
+wallpaper_scheme = "muted"
 
     [theme.templates]
     builtin_ids = [ "kcolorscheme", "kitty", "luciole", "qt", "umbriel" ]
-    community_ids = [ "opencode", "ungoogled-chromium", "libreoffice", "micro", "neovim", "obsidian", "fastfetch", "tmux" ]
+    community_ids = [
+        "antigravity",
+        "opencode",
+        "ungoogled-chromium",
+        "zen-browser",
+        "libreoffice",
+        "micro",
+        "neovim",
+        "obsidian",
+        "fastfetch",
+        "tmux"
+    ]
 
 [wallpaper]
 directory = "/home/zushru/Pictures/Wallpapers"

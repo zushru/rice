@@ -43,24 +43,24 @@
   "welcomeOnboardingEligible": true,
   "clientId": "f05c2a8c-5e87-4f19-a415-fecf05928fd7",
   "usageStats": {
-    "filesystemOperations": 55,
+    "filesystemOperations": 76,
     "terminalOperations": 1,
-    "editOperations": 4,
+    "editOperations": 7,
     "searchOperations": 3,
     "configOperations": 2,
     "processOperations": 2,
-    "totalToolCalls": 287,
-    "successfulCalls": 272,
+    "totalToolCalls": 372,
+    "successfulCalls": 357,
     "failedCalls": 15,
     "toolCounts": {
       "get_config": 2,
-      "start_process": 184,
+      "start_process": 241,
       "list_directory": 11,
-      "read_multiple_files": 5,
-      "read_file": 29,
+      "read_multiple_files": 6,
+      "read_file": 40,
       "list_processes": 1,
-      "read_process_output": 32,
-      "write_file": 7,
+      "read_process_output": 36,
+      "write_file": 16,
       "list_sessions": 1,
       "interact_with_process": 1,
       "kill_process": 1,
@@ -69,11 +69,11 @@
       "get_recent_tool_calls": 3,
       "get_more_search_results": 1,
       "create_directory": 1,
-      "edit_block": 4
+      "edit_block": 7
     },
     "firstUsed": 1797390609342,
-    "lastUsed": 1797570620501,
-    "totalSessions": 19,
+    "lastUsed": 1797945148227,
+    "totalSessions": 24,
     "lastFeedbackPrompt": 0
   }
 }

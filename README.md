@@ -26,9 +26,9 @@ The full list is in `paths.txt`. Roughly:
 - Shell and git: bash, zsh, fish, `.gitconfig`
 - Terminal/CLI: kitty, tmux theme, bat, btop, fastfetch, micro, Neovim
 - KDE: the main Plasma/KWin rc files, panel and applet layout, shortcuts,
-  power settings, splash and lock screen, Dolphin/Ark/Gwenview and
-  PartitionManager configs, Baloo file info, activity favorites, System
-  Monitor page, Dolphin places, menus, mimeapps and user dirs
+  power settings, splash and lock screen, Dolphin/Ark/Gwenview,
+  PartitionManager and Kdenlive configs, Baloo file info, activity favorites,
+  System Monitor page, Dolphin places, menus, mimeapps and user dirs
 - Theming: Noctalia settings and the KWin active-window script, Umbriel,
   Luciole, my `noctalia-cursor` scripts and base cursor theme, GTK 3/4, Qt
   5/6, xsettingsd, fontconfig, Papirus folders, the Catppuccin look-and-feel
@@ -51,8 +51,8 @@ The full list is in `paths.txt`. Roughly:
 - App data and caches: `.config/Codex`, `.config/net.imput.helium`,
   `.config/heroic`, `.config/manicode`, `.config/obsidian`,
   `.config/libreoffice`, `.config/spotify`, `.config/faugus-launcher`,
-  `.config/go`, `.config/Kitware`, `.config/Nexora`, `.cache`, and
-  `~/.local/share/opencode`.
+  `.config/go`, `.config/Kitware`, `.config/Nexora`, `.config/zen`, `.cache`,
+  and `~/.local/share/opencode`.
 - Shell history and `.wget-hsts`.
 - KDE runtime state under `~/.local/state` (except the Noctalia settings),
   `kconf_updaterc`, session data and the dconf binary database.
